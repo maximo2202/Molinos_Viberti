@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import { motion, useScroll, useTransform } from 'framer-motion'
 import { Menu, Mountain, X } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
@@ -13,23 +14,17 @@ const links = [
 ]
 
 export function Navbar() {
-  const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24)
-    onScroll()
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [])
+  const { scrollY } = useScroll()
+  const y = useTransform(scrollY, [0, 150], [0, -100])
+  const opacity = useTransform(scrollY, [0, 150], [1, 0])
 
   return (
-    <header
+    <motion.header
+      style={{ y, opacity }}
       className={cn(
-        'fixed inset-x-0 top-0 z-50 transition-all duration-300',
-        scrolled
-          ? 'border-b border-white/10 bg-navy-deep/85 backdrop-blur-xl'
-          : 'bg-transparent',
+        'fixed inset-x-0 top-0 z-50',
+        'bg-navy-deep/85 backdrop-blur-xl border-b border-white/10',
       )}
     >
       <nav className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 md:px-8">
@@ -94,6 +89,6 @@ export function Navbar() {
           </div>
         </div>
       )}
-    </header>
+    </motion.header>
   )
 }

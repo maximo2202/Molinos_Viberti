@@ -1,7 +1,14 @@
+'use client'
+
 import { ArrowRight, Gauge, Mountain } from 'lucide-react'
+import { motion, useScroll, useTransform } from 'framer-motion'
 import { Reveal } from '@/components/reveal'
 
 export function Hero() {
+  const { scrollY } = useScroll()
+  const opacity = useTransform(scrollY, [0, 300], [1, 0])
+  const blur = useTransform(scrollY, [0, 300], [0, 20])
+
   return (
     <section
       id="inicio"
@@ -18,10 +25,13 @@ export function Hero() {
       <div className="relative mx-auto w-full max-w-7xl px-4 pt-28 pb-16 sm:px-6 lg:px-8">
         <div className="max-w-2xl w-full">
           <Reveal>
-            <span className="inline-flex items-center gap-2 rounded-full border border-cyan-tech/40 bg-cyan-tech/10 px-4 py-1.5 text-xs font-medium tracking-wide text-cyan-glow backdrop-blur-sm">
+            <motion.span
+              style={{ opacity, filter: blur }}
+              className="inline-flex items-center gap-2 rounded-full border border-cyan-tech/40 bg-cyan-tech/10 px-4 py-1.5 text-xs font-medium tracking-wide text-cyan-glow backdrop-blur-sm"
+            >
               <Mountain className="size-3.5" />
               Molienda y procesamiento de minerales industriales
-            </span>
+            </motion.span>
           </Reveal>
 
           <Reveal delay={100}>
@@ -31,13 +41,19 @@ export function Hero() {
           </Reveal>
 
           <Reveal delay={200}>
-            <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/70">
+            <motion.p
+              style={{ opacity, filter: blur }}
+              className="mt-6 max-w-xl text-lg leading-relaxed text-white/70"
+            >
               Más de 60 años de Tradición e innovación en la extracción y molienda de minerales industriales en Mendoza.
-            </p>
+            </motion.p>
           </Reveal>
 
           <Reveal delay={300}>
-            <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+            <motion.div
+              style={{ opacity, filter: blur }}
+              className="mt-9 flex flex-col gap-3 sm:flex-row"
+            >
               <a
                 href="#productos"
                 className="group inline-flex items-center justify-center gap-2 rounded-xl bg-burgundy px-7 py-3.5 text-sm font-semibold text-white shadow-xl shadow-burgundy/30 transition-all hover:bg-burgundy-light"
@@ -52,7 +68,7 @@ export function Hero() {
                 <Gauge className="size-4 text-cyan-glow" />
                 Molienda a terceros
               </a>
-            </div>
+            </motion.div>
           </Reveal>
         </div>
       </div>
