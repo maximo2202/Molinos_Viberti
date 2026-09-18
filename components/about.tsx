@@ -2,26 +2,28 @@
 
 import { Reveal } from '@/components/reveal'
 import { useState } from 'react'
+import { useLanguage } from '@/components/language'
 
 export function About() {
+  const { t } = useLanguage()
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null)
 
   const cards = [
     {
-      title: 'Calidad Superior',
-      tooltip: 'Minerales seleccionados de alta pureza.'
+      title: t.about.cards.calidad,
+      tooltip: t.about.cards.calidadTooltip,
     },
     {
-      title: 'Conciencia Ambiental',
-      tooltip: 'Minería responsable y regenerativa.'
+      title: t.about.cards.ambiental,
+      tooltip: t.about.cards.ambientalTooltip,
     },
     {
-      title: 'Empresa Familiar',
-      tooltip: 'Atención dedicada y compromiso real.'
+      title: t.about.cards.familiar,
+      tooltip: t.about.cards.familiarTooltip,
     },
     {
-      title: 'Experiencia',
-      tooltip: '60 años perfeccionando nuestros procesos.'
+      title: t.about.cards.experiencia,
+      tooltip: t.about.cards.experienciaTooltip,
     },
   ]
 
@@ -30,18 +32,18 @@ export function About() {
       <div className="max-w-4xl mx-auto px-4 text-center">
         <Reveal>
           <span className="inline-block rounded-full bg-cyan-tech/20 px-6 py-2.5 text-base font-semibold tracking-wider text-cyan-glow uppercase mb-6">
-            nuestra Historia y valores
+            {t.about.subtitle}
           </span>
           <div className="relative overflow-hidden rounded-3xl bg-cyan-tech/5 border border-burgundy p-8 md:p-12 lg:p-16 mt-8 transition-all duration-300 hover:shadow-[0_0_20px_rgba(107,17,36,0.7),0_0_40px_rgba(107,17,36,0.5),0_0_80px_rgba(107,17,36,0.3)] hover:border-burgundy">
             <div className="absolute inset-0 bg-gradient-to-br from-cyan-tech/5 via-transparent to-burgundy/5" />
             <div className="relative z-10 text-center">
               <h2 className="font-serif text-4xl md:text-5xl font-bold text-white text-balance mb-8">
-                El valor de nuestra <span className="text-burgundy">TIERRA</span>
+                {t.about.title}
               </h2>
               <div className="text-lg text-white/80 leading-relaxed space-y-4 text-justify">
-                <p>Con casi 60 años de trayectoria, Molinos Viberti es una empresa familiar fundada por la visión de nuestro abuelo David y nuestro padre Juan Carlos. En los años 60, trasladaron la empresa a Mendoza en búsqueda de la mejor materia prima para sus operaciones.</p>
-                <p>Hoy, Gabriela y Natalia Viberti lideran esta industria con un firme compromiso, manteniendo vivo el legado familiar y asegurando la más alta calidad en el procesamiento y molienda de minerales industriales.</p>
-                <p>Priorizamos el cuidado ambiental: trabajamos de forma responsable, recuperando el sistema ecológico de nuestros yacimientos a cielo abierto en Tupungato y garantizando prácticas de minería sostenible.</p>
+                <p>{t.about.p1}</p>
+                <p>{t.about.p2}</p>
+                <p>{t.about.p3}</p>
               </div>
             </div>
           </div>

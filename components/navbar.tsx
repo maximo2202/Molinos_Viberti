@@ -1,9 +1,10 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { motion, useScroll, useTransform } from 'framer-motion'
-import { Menu, Mountain, X } from 'lucide-react'
+import { Menu, Mountain, X, Globe, ChevronDown } from 'lucide-react'
 import { cn } from '@/lib/utils'
+import { useLanguage } from '@/components/language'
 
 const links = [
   { href: '#inicio', label: 'Inicio' },
@@ -12,6 +13,65 @@ const links = [
   { href: '#maquila', label: 'Molienda' },
   { href: '#contacto', label: 'Contacto' },
 ]
+
+const languages = [
+  { code: 'es' as const, label: 'Español', flag: '🇪🇸' },
+  { code: 'en' as const, label: 'English', flag: '🇺🇸' },
+  { code: 'zh' as const, label: '中文', flag: '🇨🇳' },
+  { code: 'pt' as const, label: 'Português', flag: '🇧🇷' },
+]
+
+function LanguageSelector() {
+  const { language, setLanguage, t } = useLanguage()
+  const [open, setOpen] = useState(false)
+
+  return (
+    <div className="relative">
+      <button
+        type="button"
+        onClick={() => setOpen(!open)}
+        className="flex items-center gap-2 rounded-lg bg-burgundy px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-burgundy-light"
+        aria-label={t.nav.verCatalogo}
+        aria-expanded={open}
+        aria-haspopup="listbox"
+      >
+        <Globe className="size-4" />
+        <span>Idioma</span>
+        <ChevronDown className={`size-4 transition-transform ${open ? 'rotate-180' : ''}`} />
+      </button>
+
+      {open && (
+        <motion.ul
+          initial={{ opacity: 0, y: -8 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -8 }}
+          className="absolute right-0 mt-2 w-40 rounded-lg bg-navy-deep/95 backdrop-blur-xl border border-white/10 py-1 shadow-xl z-50"
+          role="listbox"
+        >
+          {languages.map((lang) => (
+            <li key={lang.code} role="option" aria-selected={language === lang.code}>
+              <button
+                onClick={() => {
+                  setLanguage(lang.code)
+                  setOpen(false)
+                }}
+                className={`w-full flex items-center gap-3 px-3 py-2 text-sm font-medium transition-colors ${
+                  language === lang.code
+                    ? 'text-burgundy bg-white/5'
+                    : 'text-white/80 hover:bg-white/5 hover:text-burgundy'
+                }`}
+              >
+                <span>{lang.flag}</span>
+                <span>{lang.label}</span>
+                {language === lang.code && <ChevronDown className="size-4 ml-auto text-burgundy" />}
+              </button>
+            </li>
+          ))}
+        </motion.ul>
+      )}
+    </div>
+  )
+}
 
 export function Navbar() {
   const [open, setOpen] = useState(false)
@@ -47,12 +107,7 @@ export function Navbar() {
               {link.label}
             </a>
           ))}
-          <a
-            href="#productos"
-            className="rounded-lg bg-burgundy px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-burgundy-light"
-          >
-            Ver catálogo
-          </a>
+          <LanguageSelector />
         </div>
 
         <button
@@ -79,13 +134,7 @@ export function Navbar() {
                 {link.label}
               </a>
             ))}
-            <a
-              href="#productos"
-              onClick={() => setOpen(false)}
-              className="mt-2 rounded-lg bg-burgundy px-5 py-3 text-center text-sm font-semibold text-white"
-            >
-              Ver catálogo
-            </a>
+            <LanguageSelector />
           </div>
         </div>
       )}

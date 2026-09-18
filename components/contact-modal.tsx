@@ -2,8 +2,10 @@
 
 import { useState, type FormEvent } from 'react'
 import { Check, MessageSquare, X } from 'lucide-react'
+import { useLanguage } from '@/components/language'
 
 export function ContactModal() {
+  const { t } = useLanguage()
   const [open, setOpen] = useState(false)
   const [sent, setSent] = useState(false)
 
@@ -25,7 +27,7 @@ export function ContactModal() {
       >
         <span className="absolute inset-0 -z-10 animate-ping rounded-full bg-burgundy/50" />
         <MessageSquare className="size-5" />
-        <span className="hidden sm:inline">Solicitar cotización</span>
+        <span className="hidden sm:inline">{t.contact.solicitarCotizacion}</span>
       </button>
 
       {open && (
@@ -46,10 +48,10 @@ export function ContactModal() {
                 <X className="size-5" />
               </button>
               <h3 className="font-serif text-2xl font-bold">
-                Solicitar cotización
+                {t.contact.modalTitle}
               </h3>
               <p className="mt-1.5 text-sm text-white/70">
-                Contanos qué mineral necesitás y te respondemos a la brevedad.
+                {t.contact.modalDesc}
               </p>
             </div>
 
@@ -59,26 +61,26 @@ export function ContactModal() {
                   <Check className="size-7" />
                 </span>
                 <p className="font-serif text-xl font-bold text-foreground">
-                  ¡Gracias por tu consulta!
+                  {t.contact.modalSuccessTitle}
                 </p>
                 <p className="text-sm text-muted-foreground">
-                  Nuestro equipo comercial se pondrá en contacto con vos.
+                  {t.contact.modalSuccessDesc}
                 </p>
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="flex flex-col gap-4 p-6">
                 <div className="grid gap-4 sm:grid-cols-2">
-                  <Field label="Nombre" name="nombre" placeholder="Tu nombre" />
-                  <Field label="Empresa" name="empresa" placeholder="Empresa" />
+                  <Field label={t.contact.nombre} name="nombre" placeholder="Tu nombre" />
+                  <Field label={t.contact.empresa} name="empresa" placeholder="Empresa" />
                 </div>
                 <Field
-                  label="Email"
+                  label={t.contact.email}
                   name="email"
                   type="email"
                   placeholder="tu@empresa.com"
                 />
                 <Field
-                  label="Mineral de interés"
+                  label={t.contact.mineral}
                   name="mineral"
                   placeholder="Talco, bentonita, carbonatos..."
                 />
@@ -87,13 +89,13 @@ export function ContactModal() {
                     htmlFor="mensaje"
                     className="text-sm font-medium text-foreground"
                   >
-                    Mensaje
+                    {t.contact.mensaje}
                   </label>
                   <textarea
                     id="mensaje"
                     name="mensaje"
                     rows={3}
-                    placeholder="Volumen estimado, granulometría requerida..."
+                    placeholder={t.contact.mensajePlaceholder}
                     className="rounded-xl border border-border bg-background px-4 py-2.5 text-sm text-foreground outline-none transition-colors placeholder:text-muted-foreground focus:border-cyan-tech"
                   />
                 </div>
@@ -101,7 +103,7 @@ export function ContactModal() {
                   type="submit"
                   className="mt-2 rounded-xl bg-burgundy px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-burgundy-light"
                 >
-                  Enviar consulta
+                  {t.contact.enviar}
                 </button>
               </form>
             )}

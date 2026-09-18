@@ -4,6 +4,7 @@ import { useState } from 'react'
 import { Check } from 'lucide-react'
 import { Reveal } from '@/components/reveal'
 import { cn } from '@/lib/utils'
+import { useLanguage } from '@/components/language'
 
 type Product = {
   name: string
@@ -13,43 +14,40 @@ type Product = {
   uses: string[]
 }
 
-const catalog: Product[] = [
-  {
-    name: 'Talco',
-    image: '/images/mineral-talco.png',
-    tag: 'Mineral estrella',
-    description:
-      'Mineral estrella de nuestro yacimiento en Tupungato. Ampliamente utilizado en cerámica, pintura, caucho, agricultura e industria química.',
-    uses: ['Cerámica', 'Pintura y caucho', 'Agricultura', 'Industria química'],
-  },
-  {
-    name: 'Bentonita & Baritina',
-    image: '/images/mineral-bentonita.png',
-    tag: 'Alto rendimiento',
-    description:
-      'Elementos esenciales y de alto rendimiento para la industria petrolera, la elaboración de cerámicas y como impermeabilizantes de alta eficiencia.',
-    uses: ['Industria petrolera', 'Cerámicas', 'Impermeabilizantes'],
-  },
-  {
-    name: 'Carbonatos y Calizas',
-    image: '/images/mineral-carbonato.png',
-    tag: 'Alta pureza',
-    description:
-      'Procesamos y distribuimos minerales seleccionados de alta pureza traídos desde San Juan y otras regiones, adaptados a cada necesidad.',
-    uses: ['Alta pureza', 'Origen San Juan', 'Formulaciones a medida'],
-  },
-  {
-    name: 'Soluciones Industriales',
-    image: '/images/mineral-industrial.png',
-    tag: 'Línea completa',
-    description:
-      'Comercializamos una amplia gama que incluye Diatomita, Caolinita, Tiza Masillera, Puzolana y Dolomitas provenientes de Córdoba.',
-    uses: ['Diatomita y Caolinita', 'Tiza Masillera', 'Puzolana y Dolomitas'],
-  },
-]
-
 export function Products() {
+  const { t } = useLanguage()
   const [open, setOpen] = useState<string | null>(null)
+
+  const catalog: Product[] = [
+    {
+      name: t.products.talco,
+      image: '/images/mineral-talco.png',
+      tag: t.products.tagEstrella,
+      description: t.products.talcoDesc,
+      uses: t.products.talcoUses,
+    },
+    {
+      name: t.products.bentonita,
+      image: '/images/mineral-bentonita.png',
+      tag: t.products.tagRendimiento,
+      description: t.products.bentonitaDesc,
+      uses: t.products.bentonitaUses,
+    },
+    {
+      name: t.products.carbonatos,
+      image: '/images/mineral-carbonato.png',
+      tag: t.products.tagPureza,
+      description: t.products.carbonatosDesc,
+      uses: t.products.carbonatosUses,
+    },
+    {
+      name: t.products.soluciones,
+      image: '/images/mineral-industrial.png',
+      tag: t.products.tagLineaCompleta,
+      description: t.products.solucionesDesc,
+      uses: t.products.solucionesUses,
+    },
+  ]
 
   const toggleForTouch = (name: string) => {
     if (window.matchMedia('(hover: hover)').matches) return
@@ -61,13 +59,13 @@ export function Products() {
       <div className="mx-auto max-w-7xl px-5 md:px-8">
         <Reveal className="mx-auto max-w-2xl text-center">
           <span className="text-sm font-semibold tracking-widest text-cyan-tech uppercase">
-            Nuestros Minerales
+            {t.products.title}
           </span>
           <h2 className="mt-3 font-serif text-3xl font-bold leading-tight text-foreground text-balance md:text-4xl lg:text-5xl">
-            Un portfolio mineral para cada industria
+            {t.products.subtitle}
           </h2>
           <p className="mt-5 text-lg leading-relaxed text-muted-foreground">
-            Extracción, molienda y comercialización de <span className="font-bold underline underline-offset-4 text-burgundy">MÁXIMA</span> calidad para las industrias más exigentes del país.
+            {t.products.portfolio}
           </p>
         </Reveal>
 
@@ -115,7 +113,7 @@ export function Products() {
                     </p>
                     <div className="mt-4 border-t border-border pt-3">
                       <p className="mb-2.5 text-xs font-semibold tracking-wide text-foreground uppercase">
-                        Aplicaciones
+                        {t.products.aplicaciones}
                       </p>
                       <ul className="flex flex-col gap-1.5">
                         {product.uses.map((use) => (

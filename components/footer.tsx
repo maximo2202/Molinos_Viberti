@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import { Mail, MapPin, Mountain, Phone, Check } from 'lucide-react'
+import { useLanguage } from '@/components/language'
 
 function copyToClipboard(text: string, showToast: (msg: string) => void) {
   navigator.clipboard.writeText(text)
@@ -20,32 +21,22 @@ function Toast({ message, visible }: { message: string; visible: boolean }) {
   )
 }
 
-const quickLinks = [
-  { href: '#inicio', label: 'Inicio' },
-  { href: '#nosotros', label: 'Nosotros' },
-  { href: '#productos', label: 'Minerales' },
-  { href: '#maquila', label: 'Molienda' },
-  { href: '#contacto', label: 'Contacto' },
-]
-
-const minerals = [
-  'Talco',
-  'Bentonita',
-  'Baritina',
-  'Carbonatos y Calizas',
-  'Diatomita',
-  'Caolinita',
-  'Puzolana',
-  'Dolomitas',
-]
-
 export function Footer() {
+  const { t } = useLanguage()
   const [toast, setToast] = useState<{ message: string; visible: boolean }>({ message: '', visible: false })
 
   const showToast = (message: string) => {
     setToast({ message, visible: true })
     setTimeout(() => setToast({ message: '', visible: false }), 1500)
   }
+
+  const quickLinks = [
+    { href: '#inicio', label: t.nav.inicio },
+    { href: '#nosotros', label: t.nav.nosotros },
+    { href: '#productos', label: t.nav.productos },
+    { href: '#maquila', label: t.nav.maquila },
+    { href: '#contacto', label: t.nav.contacto },
+  ]
 
   return (
     <footer id="contacto" className="bg-navy-deep text-white">
@@ -62,15 +53,13 @@ export function Footer() {
               </span>
             </div>
             <p className="mt-5 max-w-xs text-sm leading-relaxed text-white/60">
-              Extracción, micronizado y comercialización de minerales
-              industriales de alta pureza para la industria petrolera, cerámica,
-              agrícola, química y de la construcción.
+              {t.footer.descripcion}
             </p>
           </div>
 
           <div>
             <h4 className="text-sm font-semibold tracking-wide text-white uppercase">
-              Navegación
+              {t.footer.navegacion}
             </h4>
             <ul className="mt-4 flex flex-col gap-3">
               {quickLinks.map((link) => (
@@ -88,10 +77,10 @@ export function Footer() {
 
           <div>
             <h4 className="text-sm font-semibold tracking-wide text-white uppercase">
-              Minerales
+              {t.footer.minerales}
             </h4>
             <ul className="mt-4 flex flex-col gap-3">
-              {minerals.map((mineral) => (
+              {t.footer.mineralesList.map((mineral) => (
                 <li key={mineral} className="text-sm text-white/60">
                   {mineral}
                 </li>
@@ -101,7 +90,7 @@ export function Footer() {
 
           <div>
             <h4 className="text-sm font-semibold tracking-wide text-white uppercase">
-              Ventas
+              {t.footer.ventas}
             </h4>
             <ul className="mt-4 flex flex-col gap-3 text-sm text-white/60">
               <li className="flex items-center gap-3">
@@ -115,7 +104,7 @@ export function Footer() {
             </ul>
             
             <h4 className="mt-8 text-sm font-semibold tracking-wide text-white uppercase">
-              Administración
+              {t.footer.administracion}
             </h4>
             <ul className="mt-4 flex flex-col gap-3 text-sm text-white/60">
               <li className="flex items-center gap-3">
@@ -141,10 +130,9 @@ export function Footer() {
 
         <div className="mt-10 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-8 text-sm text-white/50 sm:flex-row">
           <p>
-            &copy; {new Date().getFullYear()} Molinos Viberti. Todos los
-            derechos reservados.
+            &copy; {new Date().getFullYear()} Molinos Viberti. {t.footer.derechos}.
           </p>
-          <p>Minería y molienda de minerales industriales</p>
+          <p>{t.footer.descripcion}</p>
         </div>
       </div>
     </footer>

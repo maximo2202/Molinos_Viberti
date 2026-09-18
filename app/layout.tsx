@@ -1,6 +1,7 @@
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
 import { Inter, Playfair_Display } from 'next/font/google'
+import { LanguageProvider } from '@/components/language'
 import './globals.css'
 
 const inter = Inter({
@@ -49,7 +50,9 @@ export default function RootLayout({
       className={`${inter.variable} ${playfair.variable} bg-navy`}
     >
       <body className="font-sans antialiased overflow-x-hidden bg-navy text-white">
-        {children}
+        <LanguageProvider>
+          {children}
+        </LanguageProvider>
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>
     </html>
