@@ -57,7 +57,7 @@ export function About() {
                 onMouseEnter={() => setHoveredIndex(i)}
                 onMouseLeave={() => setHoveredIndex(null)}
               >
-                <div className="absolute inset-0 bg-gradient-to-br from-cyan-tech/5 via-transparent to-burgundy/5" />
+<div className="absolute inset-0 rounded-2xl bg-gradient-to-br from-cyan-tech/5 via-transparent to-burgundy/5" />
                 <div className="relative z-10 text-center flex-1 flex items-center justify-center">
                   <p className="text-white/80 text-center text-sm md:text-base font-medium tracking-tight whitespace-nowrap">
                     {card.title}

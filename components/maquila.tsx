@@ -3,6 +3,7 @@
 import { Settings2 } from 'lucide-react'
 import { Reveal } from '@/components/reveal'
 import { useLanguage } from '@/components/language'
+import { motion } from 'framer-motion'
 
 export function Maquila() {
   const { t } = useLanguage()
@@ -11,8 +12,28 @@ export function Maquila() {
     <section id="maquila" className="relative overflow-hidden bg-navy py-24 md:py-32">
       <div className="absolute -right-32 top-1/3 size-80 rounded-full bg-cyan-tech/15 blur-3xl" />
       <div className="absolute -left-24 bottom-0 size-72 rounded-full bg-burgundy/20 blur-3xl" />
+      <div className="absolute inset-0 pointer-events-none overflow-hidden z-0" aria-hidden="true">
+        <motion.div
+          className="absolute size-96 rounded-full bg-burgundy/20 blur-[120px]"
+          style={{ top: '15%', left: '10%' }}
+          animate={{ x: [0, 60, -40, 0], y: [0, -50, 40, 0] }}
+          transition={{ duration: 18, repeat: Infinity, repeatType: 'reverse', ease: 'easeInOut' }}
+        />
+        <motion.div
+          className="absolute size-80 rounded-full bg-burgundy/20 blur-[120px]"
+          style={{ top: '55%', left: '65%' }}
+          animate={{ x: [0, -50, 30, 0], y: [0, 60, -40, 0] }}
+          transition={{ duration: 24, repeat: Infinity, repeatType: 'reverse', ease: 'easeInOut', delay: 2 }}
+        />
+        <motion.div
+          className="absolute size-[320px] rounded-full bg-burgundy/20 blur-[120px]"
+          style={{ bottom: '15%', right: '15%' }}
+          animate={{ x: [0, 40, -30, 0], y: [0, -30, 50, 0] }}
+          transition={{ duration: 20, repeat: Infinity, repeatType: 'reverse', ease: 'easeInOut', delay: 4 }}
+        />
+      </div>
 
-      <div className="relative mx-auto max-w-7xl px-5 md:px-8">
+      <div className="relative z-10 mx-auto max-w-7xl px-5 md:px-8">
         <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
           <Reveal>
             <span className="inline-flex items-center gap-2 rounded-full border border-cyan-tech/40 bg-cyan-tech/10 px-4 py-1.5 text-xs font-medium tracking-wide text-cyan-glow">
