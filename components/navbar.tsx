@@ -2,7 +2,8 @@
 
 import { useState } from 'react'
 import { motion, useScroll, useTransform } from 'framer-motion'
-import { Menu, Mountain, X, Globe, ChevronDown } from 'lucide-react'
+import { Menu, X, Globe, ChevronDown } from 'lucide-react'
+import Image from 'next/image'
 import { cn } from '@/lib/utils'
 import { useLanguage } from '@/components/language'
 
@@ -89,9 +90,14 @@ export function Navbar() {
     >
       <nav className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 md:px-8">
         <a href="#inicio" className="flex items-center gap-2.5 text-white">
-          <span className="flex size-9 items-center justify-center rounded-lg bg-burgundy">
-            <Mountain className="size-5" />
-          </span>
+          <Image
+            src="/images/logo-molino.png"
+            alt="Molinos Viberti"
+            width={36}
+            height={36}
+            className="rounded-lg"
+            priority
+          />
           <span className="font-serif text-lg font-bold leading-none">
             Molinos Viberti
           </span>

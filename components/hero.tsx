@@ -1,6 +1,7 @@
 'use client'
 
-import { ArrowRight, Gauge, Mountain } from 'lucide-react'
+import { ArrowRight, Gauge } from 'lucide-react'
+import Image from 'next/image'
 import { motion, useScroll, useTransform } from 'framer-motion'
 import { Reveal } from '@/components/reveal'
 import { useLanguage } from '@/components/language'
@@ -41,7 +42,13 @@ export function Hero() {
                 style={{ opacity: heroOpacity, filter: heroBlur }}
                 className="inline-flex items-center gap-2 rounded-full border border-cyan-tech/40 bg-cyan-tech/10 px-4 py-1.5 text-xs font-medium tracking-wide text-cyan-glow backdrop-blur-sm"
               >
-                <Mountain className="size-3.5" />
+                <Image
+                src="/images/logo-molino.png"
+                alt="Molinos Viberti"
+                width={14}
+                height={14}
+                className="rounded"
+              />
                 {t.hero.badge}
               </motion.span>
             </Reveal>
@@ -149,9 +156,15 @@ export function Hero() {
         />
         <motion.span
           style={{ opacity: iconOpacity, scale: iconScale }}
-          className="text-burgundy relative z-10"
+          className="relative z-10"
         >
-          <Mountain className="size-6" />
+          <Image
+            src="/images/logo-molino.png"
+            alt="Molinos Viberti"
+            width={36}
+            height={36}
+            className="rounded-lg"
+          />
         </motion.span>
         <span className="font-serif font-bold text-white text-2xl tracking-tight relative z-10">
           {t.hero.title}

@@ -1,7 +1,8 @@
 'use client'
 
 import { useState } from 'react'
-import { Mail, MapPin, Mountain, Phone, Check } from 'lucide-react'
+import { Mail, MapPin, Phone, Check } from 'lucide-react'
+import Image from 'next/image'
 import { useLanguage } from '@/components/language'
 
 function copyToClipboard(text: string, showToast: (msg: string) => void) {
@@ -45,9 +46,13 @@ export function Footer() {
         <div className="grid gap-12 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
           <div>
             <div className="flex items-center gap-2.5">
-              <span className="flex size-9 items-center justify-center rounded-lg bg-burgundy">
-                <Mountain className="size-5" />
-              </span>
+              <Image
+                src="/images/logo-molino.png"
+                alt="Molinos Viberti"
+                width={36}
+                height={36}
+                className="rounded-lg"
+              />
               <span className="font-serif text-lg font-bold">
                 Molinos Viberti
               </span>
