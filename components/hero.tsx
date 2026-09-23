@@ -28,9 +28,9 @@ export function Hero() {
         className="relative flex min-h-screen items-center overflow-hidden bg-navy-deep"
       >
         <img
-          src="/images/hero-mining.png"
-          alt="Planta industrial de procesamiento de minerales al atardecer"
-          className="absolute inset-0 h-full w-full object-cover opacity-40"
+          src="/images/mina-hero2.jpeg"
+          alt="Mina a cielo abierto de Molinos Viberti"
+          className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 h-[120%] w-[120%] object-cover opacity-40"
         />
         <div className="absolute inset-0 bg-gradient-to-r from-navy-deep via-navy-deep/90 to-navy-deep/40" />
         <div className="absolute inset-0 bg-gradient-to-t from-navy-deep via-transparent to-navy-deep/60" />
@@ -118,17 +118,18 @@ export function Hero() {
         className="px-4 relative"
       >
         <img
-          src="/images/hero-mining.png"
+          src="/images/mina-hero2.jpeg"
           alt=""
           aria-hidden="true"
           style={{
             position: 'absolute',
-            inset: 0,
-            height: '100%',
-            width: '100%',
+            left: '50%',
+            top: '50%',
+            transform: 'translate(-50%, -50%)',
+            height: '120%',
+            width: '120%',
             objectFit: 'cover',
             opacity: 0.6,
-            transform: 'translateY(0)',
           }}
         />
         <div

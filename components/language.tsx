@@ -256,7 +256,7 @@ bentonita: {
             }
           },
 mv5: {
-            title: 'MV-5 (Laminillo)',
+            title: 'MV-5',
             image: 'https://www.fabreminerals.com/specimens/s_imagesAA2/Fluorite-RD9AA2fm.jpg',
             description: 'Estructura micácea laminar (vermiculita expandida / frita) procesada para barreras térmicas y recubrimientos anticorrosivos mecánicos de alto rendimiento.',
             subtypes: ['MV-5 Estándar', 'MV-5 Fino', 'Laminillo Grado Pintura'],
@@ -317,7 +317,7 @@ grafito: {
       badge: 'Servicio Certificado',
       description1: 'Ofrecemos servicio de molienda y procesamiento de minerales para terceros con equipos de última generación y control de calidad riguroso.',
       description2: 'Nuestra planta en Mendoza cuenta con molinos de rodillos, clasificadores dinámicos y sistemas de ensacado automatizado para cumplir con las especificaciones más exigentes.',
-      badges: ['Molienda ultrafina (< 10 µm)', 'Clasificación precisa', 'Ensacado Big Bag y 25/50 kg', 'Trazabilidad total', 'Certificados de análisis', 'Logística integrada'],
+      badges: ['Calidad Asegurada', 'Clasificación Precisa', 'Cantidades Industriales'],
     },
     stats: {
       title: 'Nuestros Números',
@@ -353,7 +353,7 @@ grafito: {
       ventas: 'Ventas',
       administracion: 'Administración',
       ubicacion: 'Ubicación',
-      mineralesList: ['Talc', 'Bentonita', 'Carbonatos de Calcio', 'Soluciones a Medida'],
+      mineralesList: ['Baritina', 'Talco', 'Bentonita', 'MV-5', 'Carbonato de Calcio', 'Sulfato de Calcio', 'Grafito'],
     },
   },
   en: {
@@ -454,7 +454,7 @@ bentonita: {
             }
           },
 mv5: {
-            title: 'MV-5 (Laminillo)',
+            title: 'MV-5',
             image: 'https://www.fabreminerals.com/specimens/s_imagesAA2/Fluorite-RD9AA2fm.jpg',
             description: 'Laminar micaceous structure (expanded / fritted vermiculite) processed for thermal barriers and high-performance mechanical anti-corrosion coatings.',
             subtypes: ['MV-5 Standard', 'MV-5 Fine', 'Laminillo Paint Grade'],
@@ -515,7 +515,7 @@ grafito: {
       badge: 'Certified Service',
       description1: 'We offer mineral milling and processing services for third parties with state-of-the-art equipment and rigorous quality control.',
       description2: 'Our plant in Mendoza features roller mills, dynamic classifiers, and automated bagging systems to meet the most demanding specifications.',
-      badges: ['Ultrafine grinding (< 10 µm)', 'Precise classification', 'Big Bag and 25/50 kg bagging', 'Full traceability', 'Analysis certificates', 'Integrated logistics'],
+      badges: ['Quality Assured', 'Precise Classification', 'Industrial Volumes'],
     },
     stats: {
       title: 'Our Numbers',
@@ -551,7 +551,7 @@ grafito: {
       ventas: 'Sales',
       administracion: 'Administration',
       ubicacion: 'Location',
-      mineralesList: ['Talc', 'Bentonite', 'Calcium Carbonates', 'Custom Solutions'],
+      mineralesList: ['Barite', 'Talc', 'Bentonite', 'MV-5', 'Calcium Carbonate', 'Calcium Sulfate', 'Graphite'],
     },
   },
   zh: {
@@ -652,7 +652,7 @@ bentonita: {
             }
           },
 mv5: {
-            title: 'MV-5 (片状云母)',
+            title: 'MV-5',
             image: 'https://www.fabreminerals.com/specimens/s_imagesAA2/Fluorite-RD9AA2fm.jpg',
             description: '层状云母结构 (膨胀/烧结蛭石)，经加工用于热屏障和高性能机械防腐涂层。',
             subtypes: ['MV-5 标准级', 'MV-5 细粒级', '片状云母涂料级'],
@@ -713,7 +713,7 @@ grafito: {
       badge: '认证服务',
       description1: '我们提供最先进设备和严格质量控制的第三方矿物磨粉和加工服务。',
       description2: '我们位于门多萨的工厂配备辊磨机、动态分级机和自动化包装系统，可满足最严格的规格要求。',
-      badges: ['超细磨粉 (< 10 µm)', '精准分级', '吨包和25/50公斤包装', '全程追溯', '分析证书', '一体化物流'],
+      badges: ['质量保证', '精准分级', '工业产量'],
     },
     stats: {
       title: '我们的数据',
@@ -749,7 +749,7 @@ grafito: {
       ventas: '销售',
       administracion: '行政',
       ubicacion: '位置',
-      mineralesList: ['滑石', '膨润土', '碳酸钙', '定制解决方案'],
+      mineralesList: ['重晶石', '滑石', '膨润土', 'MV-5', '碳酸钙', '硫酸钙', '石墨'],
     },
   },
   pt: {
@@ -850,7 +850,7 @@ bentonita: {
             }
           },
 mv5: {
-            title: 'MV-5 (Laminillo)',
+            title: 'MV-5',
             image: 'https://www.fabreminerals.com/specimens/s_imagesAA2/Fluorite-RD9AA2fm.jpg',
             description: 'Estrutura micácea laminar (vermiculita expandida / frita) processada para barreiras térmicas e revestimentos anticorrosivos mecânicos de alto desempenho.',
             subtypes: ['MV-5 Estándar', 'MV-5 Fino', 'Laminillo Grau Tinta'],
@@ -911,7 +911,7 @@ grafito: {
       badge: 'Serviço Certificado',
       description1: 'Oferecemos serviço de moagem e processamento de minerais para terceiros com equipamentos de última geração e controle de qualidade rigoroso.',
       description2: 'Nossa planta em Mendoza conta com moinhos de rolos, classificadores dinâmicos e sistemas de ensacamento automatizado para atender às especificações mais exigentes.',
-      badges: ['Moagem ultrafina (< 10 µm)', 'Classificação precisa', 'Ensacamento Big Bag e 25/50 kg', 'Rastreabilidade total', 'Certificados de análise', 'Logística integrada'],
+      badges: ['Qualidade Assegurada', 'Classificação Precisa', 'Volumes Industriais'],
     },
     stats: {
       title: 'Nossos Números',
@@ -947,7 +947,7 @@ footer: {
       ventas: 'Vendas',
       administracion: 'Administração',
       ubicacion: 'Localização',
-      mineralesList: ['Talc', 'Bentonita', 'Carbonatos de Cálcio', 'Soluções Sob Medida'],
+      mineralesList: ['Barita', 'Talco', 'Bentonita', 'MV-5', 'Carbonato de Cálcio', 'Sulfato de Cálcio', 'Grafite'],
     },
   },
 }

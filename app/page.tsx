@@ -11,8 +11,8 @@ export default function Page() {
   return (
     <main className="min-h-screen overflow-x-hidden">
       <Navbar />
+      <Hero />
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <Hero />
         <About />
         <Products />
         <Maquila />

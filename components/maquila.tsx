@@ -50,14 +50,14 @@ export function Maquila() {
               {t.maquila.description2}
             </p>
 
-            <div className="mt-8 flex flex-wrap gap-2.5">
+            <div className="mt-8 grid grid-cols-3 gap-3">
               {t.maquila.badges.map((badge) => (
-                <span
+                <div
                   key={badge}
-                  className="rounded-full border border-white/15 bg-white/5 px-4 py-2 text-sm font-medium text-white/90 backdrop-blur-sm transition-all hover:border-burgundy hover:shadow-[0_0_20px_rgba(107,17,36,0.7),0_0_40px_rgba(107,17,36,0.5),0_0_80px_rgba(107,17,36,0.3)]"
+                  className="rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-center backdrop-blur-sm transition-all hover:border-burgundy hover:shadow-[0_0_20px_rgba(107,17,36,0.3)]"
                 >
-                  {badge}
-                </span>
+                  <span className="text-xs font-medium text-white whitespace-nowrap">{badge}</span>
+                </div>
               ))}
             </div>
           </Reveal>
@@ -65,7 +65,7 @@ export function Maquila() {
           <Reveal delay={150}>
             <div className="relative overflow-hidden rounded-3xl border border-white/10">
               <img
-                src="/images/maquila.png"
+                src="/images/molienda-1.jpg"
                 alt="Maquinaria de molienda de minerales en operación"
                 className="aspect-4/3 w-full object-cover"
               />
