@@ -59,6 +59,57 @@ interface Translations {
     soluciones: string
     solucionesDesc: string
     solucionesUses: string[]
+    minerals: {
+      baritina: {
+        title: string
+        image: string
+        description: string
+        subtypes: string[]
+        properties: Record<string, string>
+      }
+      talco: {
+        title: string
+        image: string
+        description: string
+        subtypes: string[]
+        properties: Record<string, string>
+      }
+      bentonita: {
+        title: string
+        image: string
+        description: string
+        subtypes: string[]
+        properties: Record<string, string>
+      }
+      mv5: {
+        title: string
+        image: string
+        description: string
+        subtypes: string[]
+        properties: Record<string, string>
+      }
+      'carbonato-calcio': {
+        title: string
+        image: string
+        description: string
+        subtypes: string[]
+        properties: Record<string, string>
+      }
+      'sulfato-calcio': {
+        title: string
+        image: string
+        description: string
+        subtypes: string[]
+        properties: Record<string, string>
+      }
+      grafito: {
+        title: string
+        image: string
+        description: string
+        subtypes: string[]
+        properties: Record<string, string>
+      }
+    }
   }
   maquila: {
     title: string
@@ -162,6 +213,103 @@ const translations: Record<Language, Translations> = {
       soluciones: 'Soluciones a Medida',
       solucionesDesc: 'Desarrollamos formulaciones personalizadas según las necesidades específicas de cada cliente e industria.',
       solucionesUses: ['Desarrollo de grados especiales', 'Control de granulometría', 'Tratamientos superficiales', 'Mezclas personalizadas', 'Soporte técnico especializado'],
+      minerals: {
+baritina: {
+            title: 'Baritina',
+            image: 'https://museomine.unizar.es/wp-content/uploads/2022/04/Baritina_1.jpg',
+            description: 'Sulfato de bario natural (BaSO₄) con peso específico superior a 4.2. Inerte ante ácidos y álcalis, libre de contaminantes hidrosolubles. Es el estándar mundial para contrapeso en lodos de perforación.',
+            subtypes: ['Baritina API Grado Perforación', 'Baritina Grado Pintura', 'Baritina Medicinal'],
+            properties: {
+              'Dureza Mohs': '3.0 - 3.5',
+              'Densidad Específica': '4.2 - 4.5 g/cm³',
+              'Blancura ISO': '88% - 93%',
+              'Solubilidad en Agua': 'Insoluble (< 0.001%)',
+              'Fineness / Malla': 'Malla 200 - 325 API',
+              'Uso Principal': 'Lodos de Perforación, Pinturas Marinas, Radiología'
+            }
+          },
+talco: {
+            title: 'Talco',
+            image: 'https://museomine.unizar.es/wp-content/uploads/2022/01/Talco_2.jpg',
+            description: 'Silicato de magnesio hidratado (Mg₃Si₄O₁₀(OH)₂) blando de altísima pureza. Se distingue por su tacto suave, elevada inercia química, marcada hidrofobicidad y gran opacidad.',
+            subtypes: ['Talco Industrial Cerámica', 'Talco TV5', 'Talco TB', 'Talco CTJ2', 'Talco Industrial T-11', 'Talco C-5'],
+            properties: {
+              'Dureza Mohs': '1.0 (Muy blando)',
+              'Densidad Específica': '2.7 - 2.8 g/cm³',
+              'Absorción de Aceite': '35 - 45 g / 100g',
+              'Fineness / Malla': 'Malla 325 - 500',
+              'Pureza Química': 'SiO2: 60-63% | MgO: 30-32%',
+              'Uso Principal': 'Pinturas, Cerámica, Cargas Plásticas, Cosméticos'
+            }
+          },
+bentonita: {
+            title: 'Bentonita',
+            image: 'https://www.ecoagrominerales.com/wp-content/uploads/2023/07/Bentonita-518x610.jpeg',
+            description: 'Arcilla montmorillonítica rica en sodio y calcio con propiedades coloidales únicas. En contacto con agua incrementa su volumen hasta 15 veces, formando geles tixotrópicos.',
+            subtypes: ['Bentonita Sódica', 'Bentonita Cálcica', 'Bentonita c/ Turba', 'Bentonita Activada'],
+            properties: {
+              'Dureza Mohs': '1.5 - 2.0',
+              'Capacidad Hinchamiento': '> 24 ml / 2g',
+              'Viscosidad Marsh': '38 - 52 segundos',
+              'Índice Fluido': '> 1500 cp',
+              'Uso Principal': 'Lodos Perforación, Fundición, Geotextiles, Sellados'
+            }
+          },
+mv5: {
+            title: 'MV-5 (Laminillo)',
+            image: 'https://www.fabreminerals.com/specimens/s_imagesAA2/Fluorite-RD9AA2fm.jpg',
+            description: 'Estructura micácea laminar (vermiculita expandida / frita) procesada para barreras térmicas y recubrimientos anticorrosivos mecánicos de alto rendimiento.',
+            subtypes: ['MV-5 Estándar', 'MV-5 Fino', 'Laminillo Grado Pintura'],
+            properties: {
+              'Dureza Mohs': '2.5',
+              'Resistencia Térmica': 'Hasta 600 °C',
+              'Conductividad Térmica': '0.05 - 0.07 W/m·K',
+              'Expansión': '15-20x volumen original',
+              'Uso Principal': 'Recubrimientos Epoxi & Anticorrosivos, Aislamiento Térmico'
+            }
+          },
+'carbonato-calcio': {
+            title: 'Carbonato de Calcio',
+            image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSs9M4WPZ9D44RcmbwKOuitU7gCRF7WoGJ38N5wjW0ARbn9FQf47X-1ALQ&s=10',
+            description: 'Carbonato de calcio (CaCO₃) de origen sedimentario o metamórfico. Carga mineral universal por su blancura, baja abrasividad y estabilidad química. Disponible como calcita y aragonito.',
+            subtypes: ['Cristalino (Calcita)', 'Precipitado (PCC)', 'Molido Fino (GCC)', 'Nanométrico'],
+            properties: {
+              'Dureza Mohs': '3.0',
+              'Densidad Específica': '2.71 g/cm³',
+              'Blancura (ISO)': '90% - 98%',
+              'Contenido CaCO₃': '> 98.5%',
+              'Tamaño Partícula': '0.5 - 50 µm (D50)',
+              'Uso Principal': 'Papel, Plásticos, Pinturas, Construcción, Alimentos, Farmacéutica'
+            }
+          },
+'sulfato-calcio': {
+            title: 'Sulfato de Calcio',
+            image: 'https://masneuquen.com/wp-content/uploads/2019/11/Selenita.jpg',
+            description: 'Sulfato de calcio (CaSO₄) presente como yeso (dihidrato), bassanita (hemihidrato) o anhidrita. Material base para yesos de construcción, fraguado controlado del cemento y enmienda agrícola.',
+            subtypes: ['Yeso Natural (Dihidrato)', 'Yeso Cocido (Bassanita)', 'Anhidrita Natural', 'Yeso Sintético (FGD)'],
+            properties: {
+              'Dureza Mohs': '2.0 - 2.5',
+              'Densidad Específica': '2.3 - 2.9 g/cm³',
+              'Pureza (CaSO₄·2H₂O)': '> 85 - 95%',
+              'Tiempo Fraguado': '5 - 30 min (según aditivos)',
+              'Uso Principal': 'Construcción (yeso, drywall), Cemento, Agricultura, Alimentos'
+            }
+          },
+grafito: {
+            title: 'Grafito',
+            image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSWt25jDweH4GLXb_tsNVnfGbFxhgtEdLJIp7srkRZxp2bYre6jBKnKW2I&s=10',
+            description: 'Carbono cristalino hexagonal nativo, lubricante seco natural, excelente conductor térmico y eléctrico. Estructura en láminas que facilita exfoliación y funcionalización.',
+            subtypes: ['Grafito Escamoso Natural', 'Grafito Amorfo', 'Grafito Sintético', 'Grafito Expandible', 'Grafeno'],
+            properties: {
+              'Dureza Mohs': '1.0 - 2.0',
+              'Densidad Específica': '2.2 - 2.3 g/cm³',
+              'Conductividad Eléctrica': '~10⁴ S/m (|| planos)',
+              'Conductividad Térmica': '~150 W/m·K (|| planos)',
+              'Pureza Carbono': '85% - 99.9%',
+              'Uso Principal': 'Baterías (ánodos), Refractarios, Lubricantes, Fundición, Electrodos, Frenos'
+            }
+          }
+      }
     },
     maquila: {
       title: 'Molienda a Terceros',
@@ -263,6 +411,103 @@ const translations: Record<Language, Translations> = {
       soluciones: 'Custom Solutions',
       solucionesDesc: 'We develop custom formulations according to the specific needs of each client and industry.',
       solucionesUses: ['Special grade development', 'Particle size control', 'Surface treatments', 'Custom blends', 'Specialized technical support'],
+      minerals: {
+baritina: {
+            title: 'Barite',
+            image: 'https://museomine.unizar.es/wp-content/uploads/2022/04/Baritina_1.jpg',
+            description: 'Natural barium sulfate (BaSO₄) with specific gravity over 4.2. Inert to acids and alkalis, free of water-soluble contaminants. It is the global standard for weighting agent in drilling fluids.',
+            subtypes: ['Barite API Drilling Grade', 'Barite Paint Grade', 'Barite Medicinal Grade'],
+            properties: {
+              'Mohs Hardness': '3.0 - 3.5',
+              'Specific Gravity': '4.2 - 4.5 g/cm³',
+              'ISO Whiteness': '88% - 93%',
+              'Water Solubility': 'Insoluble (< 0.001%)',
+              'Fineness / Mesh': '200 - 325 Mesh API',
+              'Main Use': 'Drilling Fluids, Marine Paints, Radiology'
+            }
+          },
+talco: {
+            title: 'Talc',
+            image: 'https://museomine.unizar.es/wp-content/uploads/2022/01/Talco_2.jpg',
+            description: 'Hydrated magnesium silicate (Mg₃Si₄O₁₀(OH)₂) soft with ultra-high purity. Distinguished by its soft touch, high chemical inertia, marked hydrophobicity and high opacity.',
+            subtypes: ['Industrial Ceramic Talc', 'Talc TV5', 'Talc TB', 'Talc CTJ2', 'Industrial Talc T-11', 'Talc C-5'],
+            properties: {
+              'Mohs Hardness': '1.0 (Very soft)',
+              'Specific Gravity': '2.7 - 2.8 g/cm³',
+              'Oil Absorption': '35 - 45 g / 100g',
+              'Fineness / Mesh': '325 - 500 Mesh',
+              'Chemical Purity': 'SiO2: 60-63% | MgO: 30-32%',
+              'Main Use': 'Paints, Ceramics, Plastic Fillers, Cosmetics'
+            }
+          },
+bentonita: {
+            title: 'Bentonite',
+            image: 'https://www.ecoagrominerales.com/wp-content/uploads/2023/07/Bentonita-518x610.jpeg',
+            description: 'Montmorillonitic clay rich in sodium and calcium with unique colloidal properties. In contact with water it increases its volume up to 15 times, forming thixotropic gels.',
+            subtypes: ['Sodium Bentonite', 'Calcium Bentonite', 'Bentonite w/ Peat', 'Activated Bentonite'],
+            properties: {
+              'Mohs Hardness': '1.5 - 2.0',
+              'Swelling Capacity': '> 24 ml / 2g',
+              'Marsh Viscosity': '38 - 52 seconds',
+              'Fluid Index': '> 1500 cp',
+              'Main Use': 'Drilling Fluids, Foundry, Geotextiles, Sealing'
+            }
+          },
+mv5: {
+            title: 'MV-5 (Laminillo)',
+            image: 'https://www.fabreminerals.com/specimens/s_imagesAA2/Fluorite-RD9AA2fm.jpg',
+            description: 'Laminar micaceous structure (expanded / fritted vermiculite) processed for thermal barriers and high-performance mechanical anti-corrosion coatings.',
+            subtypes: ['MV-5 Standard', 'MV-5 Fine', 'Laminillo Paint Grade'],
+            properties: {
+              'Mohs Hardness': '2.5',
+              'Thermal Resistance': 'Up to 600 °C',
+              'Thermal Conductivity': '0.05 - 0.07 W/m·K',
+              'Expansion': '15-20x original volume',
+              'Main Use': 'Epoxy & Anti-corrosion Coatings, Thermal Insulation'
+            }
+          },
+'carbonato-calcio': {
+            title: 'Calcium Carbonate',
+            image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSs9M4WPZ9D44RcmbwKOuitU7gCRF7WoGJ38N5wjW0ARbn9FQf47X-1ALQ&s=10',
+            description: 'Calcium carbonate (CaCO₃) of sedimentary or metamorphic origin. Universal mineral filler due to its whiteness, low abrasiveness and chemical stability. Available as calcite and aragonite.',
+            subtypes: ['Crystalline (Calcite)', 'Precipitated (PCC)', 'Ground Fine (GCC)', 'Nanometric'],
+            properties: {
+              'Mohs Hardness': '3.0',
+              'Specific Gravity': '2.71 g/cm³',
+              'Whiteness (ISO)': '90% - 98%',
+              'CaCO₃ Content': '> 98.5%',
+              'Particle Size': '0.5 - 50 µm (D50)',
+              'Main Use': 'Paper, Plastics, Paints, Construction, Food, Pharmaceuticals'
+            }
+          },
+'sulfato-calcio': {
+            title: 'Calcium Sulfate',
+            image: 'https://masneuquen.com/wp-content/uploads/2019/11/Selenita.jpg',
+            description: 'Calcium sulfate (CaSO₄) present as gypsum (dihydrate), bassanite (hemihydrate) or anhydrite. Base material for construction plasters, controlled cement setting and agricultural amendment.',
+            subtypes: ['Natural Gypsum (Dihydrate)', 'Calcined Gypsum (Bassanite)', 'Natural Anhydrite', 'Synthetic Gypsum (FGD)'],
+            properties: {
+              'Mohs Hardness': '2.0 - 2.5',
+              'Specific Gravity': '2.3 - 2.9 g/cm³',
+              'Purity (CaSO₄·2H₂O)': '> 85 - 95%',
+              'Setting Time': '5 - 30 min (depending on additives)',
+              'Main Use': 'Construction (gypsum, drywall), Cement, Agriculture, Food'
+            }
+          },
+grafito: {
+            title: 'Graphite',
+            image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSWt25jDweH4GLXb_tsNVnfGbFxhgtEdLJIp7srkRZxp2bYre6jBKnKW2I&s=10',
+            description: 'Native hexagonal crystalline carbon, natural dry lubricant, excellent thermal and electrical conductor. Layered structure facilitating exfoliation and functionalization.',
+            subtypes: ['Natural Flake Graphite', 'Amorphous Graphite', 'Synthetic Graphite', 'Expandable Graphite', 'Graphene'],
+            properties: {
+              'Mohs Hardness': '1.0 - 2.0',
+              'Specific Gravity': '2.2 - 2.3 g/cm³',
+              'Electrical Conductivity': '~10⁴ S/m (|| planes)',
+              'Thermal Conductivity': '~150 W/m·K (|| planes)',
+              'Carbon Purity': '85% - 99.9%',
+              'Main Use': 'Batteries (anodes), Refractories, Lubricants, Foundry, Electrodes, Brakes'
+            }
+          }
+      }
     },
     maquila: {
       title: 'Third-party Milling',
@@ -364,6 +609,103 @@ const translations: Record<Language, Translations> = {
       soluciones: '定制解决方案',
       solucionesDesc: '根据每个客户和行业的具体需求开发定制配方。',
       solucionesUses: ['特殊等级开发', '颗粒度控制', '表面处理', '定制混合', '专业技术支持'],
+      minerals: {
+baritina: {
+            title: '重晶石',
+            image: 'https://museomine.unizar.es/wp-content/uploads/2022/04/Baritina_1.jpg',
+            description: '天然硫酸钡 (BaSO₄)，比重超过 4.2。耐酸碱，无水溶性污染物。是钻井液加重剂的全球标准。',
+            subtypes: ['API 钻井级重晶石', '涂料级重晶石', '医药级重晶石'],
+            properties: {
+              '莫氏硬度': '3.0 - 3.5',
+              '比重': '4.2 - 4.5 g/cm³',
+              'ISO 白度': '88% - 93%',
+              '水溶性': '不溶 (< 0.001%)',
+              '细度 / 目数': '200 - 325 目 API',
+              '主要用途': '钻井液、船舶涂料、放射学'
+            }
+          },
+talco: {
+            title: '滑石',
+            image: 'https://museomine.unizar.es/wp-content/uploads/2022/01/Talco_2.jpg',
+            description: '水合硅酸镁 (Mg₃Si₄O₁₀(OH)₂)，质地柔软，纯度极高。以其柔滑手感、高化学惰性、显著疏水性和高遮盖力著称。',
+            subtypes: ['工业陶瓷滑石', '滑石 TV5', '滑石 TB', '滑石 CTJ2', '工业滑石 T-11', '滑石 C-5'],
+            properties: {
+              '莫氏硬度': '1.0 (极软)',
+              '比重': '2.7 - 2.8 g/cm³',
+              '吸油率': '35 - 45 g / 100g',
+              '细度 / 目数': '325 - 500 目',
+              '化学纯度': 'SiO2: 60-63% | MgO: 30-32%',
+              '主要用途': '涂料、陶瓷、塑料填料、化妆品'
+            }
+          },
+bentonita: {
+            title: '膨润土',
+            image: 'https://www.ecoagrominerales.com/wp-content/uploads/2023/07/Bentonita-518x610.jpeg',
+            description: '富含钠钙的蒙脱石粘土，具有独特的胶体性能。遇水体积膨胀达 15 倍，形成触变性凝胶。',
+            subtypes: ['钠基膨润土', '钙基膨润土', '含泥炭膨润土', '活化膨润土'],
+            properties: {
+              '莫氏硬度': '1.5 - 2.0',
+              '膨胀能力': '> 24 ml / 2g',
+              '马氏粘度': '38 - 52 秒',
+              '流体指数': '> 1500 cp',
+              '主要用途': '钻井液、铸造、土工织物、密封'
+            }
+          },
+mv5: {
+            title: 'MV-5 (片状云母)',
+            image: 'https://www.fabreminerals.com/specimens/s_imagesAA2/Fluorite-RD9AA2fm.jpg',
+            description: '层状云母结构 (膨胀/烧结蛭石)，经加工用于热屏障和高性能机械防腐涂层。',
+            subtypes: ['MV-5 标准级', 'MV-5 细粒级', '片状云母涂料级'],
+            properties: {
+              '莫氏硬度': '2.5',
+              '耐温性': '高达 600 °C',
+              '导热系数': '0.05 - 0.07 W/m·K',
+              '膨胀倍数': '15-20 倍原始体积',
+              '主要用途': '环氧和防腐涂料、热绝缘'
+            }
+          },
+'carbonato-calcio': {
+            title: '碳酸钙',
+            image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSs9M4WPZ9D44RcmbwKOuitU7gCRF7WoGJ38N5wjW0ARbn9FQf47X-1ALQ&s=10',
+            description: '碳酸钙 (CaCO₃)，沉积或变质岩起源。因其白度高、低磨损和化学稳定性，是通用矿物填料。有方解石和文石两种形式。',
+            subtypes: ['结晶级 (方解石)', '沉淀级 (PCC)', '细磨级 (GCC)', '纳米级'],
+            properties: {
+              '莫氏硬度': '3.0',
+              '比重': '2.71 g/cm³',
+              '白度 (ISO)': '90% - 98%',
+              'CaCO₃ 含量': '> 98.5%',
+              '颗粒尺寸': '0.5 - 50 µm (D50)',
+              '主要用途': '造纸、塑料、涂料、建筑、食品、医药'
+            }
+          },
+'sulfato-calcio': {
+            title: '硫酸钙',
+            image: 'https://masneuquen.com/wp-content/uploads/2019/11/Selenita.jpg',
+            description: '硫酸钙 (CaSO₄)，以石膏 (二水)、半水石膏 或 anhydrite 形式存在。建筑石膏、水泥缓凝剂和农用改良剂的基础原料。',
+            subtypes: ['天然石膏 (二水)', '煅烧石膏 (半水)', '天然 anhydrite', '合成石膏 (FGD)'],
+            properties: {
+              '莫氏硬度': '2.0 - 2.5',
+              '比重': '2.3 - 2.9 g/cm³',
+              '纯度 (CaSO₄·2H₂O)': '> 85 - 95%',
+              '凝结时间': '5 - 30 分钟 (视添加剂)',
+              '主要用途': '建筑 (石膏、干墙)、水泥、农业、食品'
+            }
+          },
+grafito: {
+            title: '石墨',
+            image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSWt25jDweH4GLXb_tsNVnfGbFxhgtEdLJIp7srkRZxp2bYre6jBKnKW2I&s=10',
+            description: '天然六方晶系碳，天然干式润滑剂，优异的导热导电体。层状结构易于剥离和功能化。',
+            subtypes: ['天然鳞片石墨', '非晶质石墨', '合成石墨', '可膨胀石墨', '石墨烯'],
+            properties: {
+              '莫氏硬度': '1.0 - 2.0',
+              '比重': '2.2 - 2.3 g/cm³',
+              '导电率': '~10⁴ S/m (|| 面)',
+              '导热率': '~150 W/m·K (|| 面)',
+              '碳纯度': '85% - 99.9%',
+              '主要用途': '电池 (负极)、耐火材料、润滑剂、铸造、电极、刹车片'
+            }
+          }
+      }
     },
     maquila: {
       title: '第三方磨粉',
@@ -465,6 +807,103 @@ const translations: Record<Language, Translations> = {
       soluciones: 'Soluções Sob Medida',
       solucionesDesc: 'Desenvolvemos formulações personalizadas conforme as necessidades específicas de cada cliente e indústria.',
       solucionesUses: ['Desenvolvimento de graus especiais', 'Controle de granulometria', 'Tratamentos superficiais', 'Misturas personalizadas', 'Suporte técnico especializado'],
+      minerals: {
+baritina: {
+            title: 'Barita',
+            image: 'https://museomine.unizar.es/wp-content/uploads/2022/04/Baritina_1.jpg',
+            description: 'Sulfato de bário natural (BaSO₄) com peso específico superior a 4.2. Inerte a ácidos e álcalis, livre de contaminantes hidrossolúveis. É o padrão mundial para contrapeso em lamas de perfuração.',
+            subtypes: ['Barita API Grau Perfuração', 'Barita Grau Tinta', 'Barita Medicinal'],
+            properties: {
+              'Dureza Mohs': '3.0 - 3.5',
+              'Densidade Específica': '4.2 - 4.5 g/cm³',
+              'Brancura ISO': '88% - 93%',
+              'Solubilidade em Água': 'Insolúvel (< 0.001%)',
+              'Fineza / Malha': 'Malha 200 - 325 API',
+              'Uso Principal': 'Lamas de Perfuração, Tintas Marítimas, Radiologia'
+            }
+          },
+talco: {
+            title: 'Talco',
+            image: 'https://museomine.unizar.es/wp-content/uploads/2022/01/Talco_2.jpg',
+            description: 'Silicato de magnésio hidratado (Mg₃Si₄O₁₀(OH)₂) macio de altíssima pureza. Destaca-se pelo toque suave, elevada inércia química, marcada hidrofobicidade e grande opacidade.',
+            subtypes: ['Talco Industrial Cerâmica', 'Talco TV5', 'Talco TB', 'Talco CTJ2', 'Talco Industrial T-11', 'Talco C-5'],
+            properties: {
+              'Dureza Mohs': '1.0 (Muito macio)',
+              'Densidade Específica': '2.7 - 2.8 g/cm³',
+              'Absorção de Óleo': '35 - 45 g / 100g',
+              'Fineza / Malha': 'Malha 325 - 500',
+              'Pureza Química': 'SiO2: 60-63% | MgO: 30-32%',
+              'Uso Principal': 'Tintas, Cerâmica, Cargas Plásticas, Cosméticos'
+            }
+          },
+bentonita: {
+            title: 'Bentonita',
+            image: 'https://www.ecoagrominerales.com/wp-content/uploads/2023/07/Bentonita-518x610.jpeg',
+            description: 'Argila montmorilonítica rica em sódio e cálcio com propriedades coloidais únicas. Em contato com a água aumenta seu volume até 15 vezes, formando géis tixotrópicos.',
+            subtypes: ['Bentonita Sódica', 'Bentonita Cálcica', 'Bentonita c/ Turfa', 'Bentonita Ativada'],
+            properties: {
+              'Dureza Mohs': '1.5 - 2.0',
+              'Capacidade de Inchamento': '> 24 ml / 2g',
+              'Viscosidade Marsh': '38 - 52 segundos',
+              'Índice Fluido': '> 1500 cp',
+              'Uso Principal': 'Lamas Perfuração, Fundição, Geotêxteis, Selagens'
+            }
+          },
+mv5: {
+            title: 'MV-5 (Laminillo)',
+            image: 'https://www.fabreminerals.com/specimens/s_imagesAA2/Fluorite-RD9AA2fm.jpg',
+            description: 'Estrutura micácea laminar (vermiculita expandida / frita) processada para barreiras térmicas e revestimentos anticorrosivos mecânicos de alto desempenho.',
+            subtypes: ['MV-5 Estándar', 'MV-5 Fino', 'Laminillo Grau Tinta'],
+            properties: {
+              'Dureza Mohs': '2.5',
+              'Resistência Térmica': 'Até 600 °C',
+              'Condutividade Térmica': '0.05 - 0.07 W/m·K',
+              'Expansão': '15-20x volume original',
+              'Uso Principal': 'Revestimentos Epóxi & Anticorrosivos, Isolamento Térmico'
+            }
+          },
+'carbonato-calcio': {
+            title: 'Carbonato de Cálcio',
+            image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSs9M4WPZ9D44RcmbwKOuitU7gCRF7WoGJ38N5wjW0ARbn9FQf47X-1ALQ&s=10',
+            description: 'Carbonato de cálcio (CaCO₃) de origem sedimentar ou metamórfica. Carga mineral universal por sua brancura, baixa abrasividade e estabilidade química. Disponível como calcita e aragonita.',
+            subtypes: ['Cristalino (Calcita)', 'Precipitado (PCC)', 'Moído Fino (GCC)', 'Nanométrico'],
+            properties: {
+              'Dureza Mohs': '3.0',
+              'Densidade Específica': '2.71 g/cm³',
+              'Brancura (ISO)': '90% - 98%',
+              'Teor CaCO₃': '> 98.5%',
+              'Tamanho Partícula': '0.5 - 50 µm (D50)',
+              'Uso Principal': 'Papel, Plásticos, Tintas, Construção, Alimentos, Farmacêutica'
+            }
+          },
+'sulfato-calcio': {
+            title: 'Sulfato de Cálcio',
+            image: 'https://masneuquen.com/wp-content/uploads/2019/11/Selenita.jpg',
+            description: 'Sulfato de cálcio (CaSO₄) presente como gesso (di-hidrato), bassanita (hemi-hidrato) ou anidrita. Material base para gessos de construcción, pega controlada do cimento e emenda agrícola.',
+            subtypes: ['Gesso Natural (Di-hidrato)', 'Gesso Cozido (Bassanita)', 'Anidrita Natural', 'Gesso Sintético (FGD)'],
+            properties: {
+              'Dureza Mohs': '2.0 - 2.5',
+              'Densidade Específica': '2.3 - 2.9 g/cm³',
+              'Pureza (CaSO₄·2H₂O)': '> 85 - 95%',
+              'Tempo Pega': '5 - 30 min (conforme aditivos)',
+              'Uso Principal': 'Construção (gesso, drywall), Cimento, Agricultura, Alimentos'
+            }
+          },
+grafito: {
+            title: 'Grafite',
+            image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSWt25jDweH4GLXb_tsNVnfGbFxhgtEdLJIp7srkRZxp2bYre6jBKnKW2I&s=10',
+            description: 'Carbono cristalino hexagonal nativo, lubrificante seco natural, excelente condutor térmico e elétrico. Estrutura em lâminas que facilita exfoliação e funcionalização.',
+            subtypes: ['Grafite Escamoso Natural', 'Grafite Amorfo', 'Grafite Sintético', 'Grafite Expansível', 'Grafeno'],
+            properties: {
+              'Dureza Mohs': '1.0 - 2.0',
+              'Densidade Específica': '2.2 - 2.3 g/cm³',
+              'Condutividade Elétrica': '~10⁴ S/m (|| planos)',
+              'Condutividade Térmica': '~150 W/m·K (|| planos)',
+              'Pureza Carbono': '85% - 99.9%',
+              'Uso Principal': 'Baterias (ânodos), Refratários, Lubrificantes, Fundição, Eletrodos, Freios'
+            }
+          }
+      }
     },
     maquila: {
       title: 'Moagem para Terceiros',

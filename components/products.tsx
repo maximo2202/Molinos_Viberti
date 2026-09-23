@@ -1,53 +1,43 @@
 'use client'
 
 import { useState } from 'react'
-import { Check } from 'lucide-react'
 import { Reveal } from '@/components/reveal'
-import { cn } from '@/lib/utils'
 import { useLanguage } from '@/components/language'
+import { cn } from '@/lib/utils'
 
 type Product = {
   name: string
   image: string
   tag: string
   description: string
-  uses: string[]
+  subtypes: string[]
+  properties: Record<string, string>
 }
 
 export function Products() {
   const { t } = useLanguage()
-  const [open, setOpen] = useState<string | null>(null)
 
-  const catalog: Product[] = [
-    {
-      name: t.products.talco,
-      image: '/images/mineral-talco.png',
-      tag: t.products.tagEstrella,
-      description: t.products.talcoDesc,
-      uses: t.products.talcoUses,
-    },
-    {
-      name: t.products.bentonita,
-      image: '/images/mineral-bentonita.png',
-      tag: t.products.tagRendimiento,
-      description: t.products.bentonitaDesc,
-      uses: t.products.bentonitaUses,
-    },
-    {
-      name: t.products.carbonatos,
-      image: '/images/mineral-carbonato.png',
-      tag: t.products.tagPureza,
-      description: t.products.carbonatosDesc,
-      uses: t.products.carbonatosUses,
-    },
-    {
-      name: t.products.soluciones,
-      image: '/images/mineral-industrial.png',
-      tag: t.products.tagLineaCompleta,
-      description: t.products.solucionesDesc,
-      uses: t.products.solucionesUses,
-    },
-  ]
+  const mineralsData = [
+    'baritina',
+    'talco',
+    'bentonita',
+    'mv5',
+    'carbonato-calcio',
+    'sulfato-calcio',
+    'grafito'
+  ].map((id) => {
+    const m = t.products.minerals[id as keyof typeof t.products.minerals]
+    return {
+      name: m.title,
+      image: m.image,
+      tag: m.subtypes[0] || 'Mineral industrial',
+      description: m.description,
+      subtypes: m.subtypes,
+      properties: m.properties
+    } as Product
+  })
+
+  const [open, setOpen] = useState<string | null>(null)
 
   const toggleForTouch = (name: string) => {
     if (window.matchMedia('(hover: hover)').matches) return
@@ -70,7 +60,7 @@ export function Products() {
         </Reveal>
 
         <div className="mt-14 grid gap-6 md:grid-cols-2">
-          {catalog.map((product, i) => {
+          {mineralsData.map((product, i) => {
             const isOpen = open === product.name
 
             return (
@@ -79,7 +69,7 @@ export function Products() {
                   tabIndex={0}
                   onClick={() => toggleForTouch(product.name)}
                   onBlur={(event) => {
-                    if (!event.currentTarget.contains(event.relatedTarget)) {
+                    if (!event.currentTarget.contains(event.relatedTarget as Node)) {
                       setOpen(null)
                     }
                   }}
@@ -111,21 +101,50 @@ export function Products() {
                     <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
                       {product.description}
                     </p>
-                    <div className="mt-4 border-t border-border pt-3">
-                      <p className="mb-2.5 text-xs font-semibold tracking-wide text-foreground uppercase">
-                        {t.products.aplicaciones}
-                      </p>
-                      <ul className="flex flex-col gap-1.5">
-                        {product.uses.map((use) => (
-                          <li
-                            key={use}
-                            className="flex items-center gap-2 text-sm text-muted-foreground"
-                          >
-                            <Check className="size-4 shrink-0 text-cyan-tech" />
-                            {use}
-                          </li>
+                    
+                    {/* Ficha Técnica - estilo card */}
+                    <div className="mt-4 p-4 rounded-xl border border-border bg-muted/50">
+                      <h4 className="font-bold text-xs uppercase tracking-wider mb-3 text-foreground border-b border-border pb-2">
+                        Especificaciones Técnicas
+                      </h4>
+                      <div className="grid grid-cols-2 gap-3 text-sm">
+                        {Object.entries(product.properties || {}).map(([key, val]) => (
+                          <div key={key} className="flex flex-col gap-0.5">
+                            <span className="text-xs font-medium text-muted-foreground uppercase tracking-wide">{key}</span>
+                            <span className="font-semibold text-foreground">{val}</span>
+                          </div>
                         ))}
-                      </ul>
+                      </div>
+                    </div>
+
+                    {/* Subtipos - estilo chips */}
+                    <div className="mt-4">
+                      <h4 className="font-bold text-xs uppercase tracking-wider mb-2 text-foreground">
+                        Subtipos Comercializados
+                      </h4>
+                      <div className="flex flex-wrap gap-2">
+                        {product.subtypes.map((sub) => (
+                          <span
+                            key={sub}
+                            className="px-3 py-1 rounded-lg text-xs font-semibold bg-burgundy/10 text-burgundy border border-burgundy/20"
+                          >
+                            {sub}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+
+                    {/* Botón / Pie de Ficha */}
+                    <div className="mt-4 pt-3 flex items-center justify-between border-t border-border">
+                      <span className="text-xs font-semibold text-muted-foreground">
+                        Ficha técnica oficial
+                      </span>
+                      <button
+                        type="button"
+                        className="px-4 py-2 rounded-lg text-xs font-bold bg-slate-950 text-white hover:bg-slate-800 transition shadow-md"
+                      >
+                        Descargar PDF
+                      </button>
                     </div>
                   </div>
                 </article>

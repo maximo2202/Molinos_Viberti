@@ -15,15 +15,15 @@ export function Stats() {
   const { t } = useLanguage()
 
   const stats: Stat[] = [
-    { icon: Award, value: 50, suffix: '+', label: t.stats.años },
+    { icon: Award, value: 60, suffix: '+', label: t.stats.años },
     {
       icon: Package,
-      value: 12,
+      value: 7,
       suffix: '',
       label: t.stats.minerales,
     },
-    { icon: Users, value: 500, suffix: '+', label: t.stats.clientes },
-    { icon: Truck, value: 20, suffix: '+', label: t.stats.provincias },
+    { icon: Users, value: 50, suffix: '+', label: t.stats.clientes },
+    { icon: Truck, value: 5, suffix: '', label: t.stats.provincias },
   ]
 
   function useCountUp(target: number, active: boolean, duration = 1800) {
