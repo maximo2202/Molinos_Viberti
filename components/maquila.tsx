@@ -9,10 +9,11 @@ export function Maquila() {
   const { t } = useLanguage()
 
   return (
-    <section id="maquila" className="relative overflow-hidden bg-navy py-24 md:py-32">
-      <div className="absolute -right-32 top-1/3 size-80 rounded-full bg-cyan-tech/15 blur-3xl" />
-      <div className="absolute -left-24 bottom-0 size-72 rounded-full bg-burgundy/20 blur-3xl" />
-      <div className="absolute inset-0 pointer-events-none overflow-hidden z-0" aria-hidden="true">
+    <section id="maquila" className="relative bg-navy py-14 sm:py-18 md:py-22 lg:py-32 overflow-x-hidden">
+      {/* Background effects - fixed positioning to avoid layout impact */}
+      <div className="fixed inset-0 -z-10 overflow-hidden pointer-events-none" aria-hidden="true" style={{ transform: 'translateZ(0)' }}>
+        <div className="absolute -right-32 top-1/3 size-80 rounded-full bg-cyan-tech/15 blur-3xl" />
+        <div className="absolute -left-24 bottom-0 size-72 rounded-full bg-burgundy/20 blur-3xl" />
         <motion.div
           className="absolute size-96 rounded-full bg-burgundy/20 blur-[120px]"
           style={{ top: '15%', left: '10%' }}
@@ -33,41 +34,44 @@ export function Maquila() {
         />
       </div>
 
-      <div className="relative z-10 mx-auto max-w-7xl px-5 md:px-8">
-        <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
+      {/* Content - fully responsive */}
+      <div className="relative z-10 mx-auto max-w-7xl px-3 sm:px-5 md:px-8">
+        <div className="grid gap-5 sm:gap-7 lg:grid-cols-2 lg:gap-10">
+          {/* Text column - stacks first on mobile */}
           <Reveal>
-            <span className="inline-flex items-center gap-2 rounded-full border border-cyan-tech/40 bg-cyan-tech/10 px-4 py-1.5 text-xs font-medium tracking-wide text-cyan-glow">
-              <Settings2 className="size-3.5" />
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-cyan-tech/40 bg-cyan-tech/10 px-2 py-0.5 text-[9px] sm:text-xs font-medium tracking-wide text-cyan-glow whitespace-nowrap">
+              <Settings2 className="size-2 sm:size-2.5" />
               {t.maquila.badge}
             </span>
-            <h2 className="mt-5 font-serif text-3xl font-bold leading-tight text-white text-balance md:text-4xl lg:text-5xl">
+            <h2 className="mt-2.5 font-serif text-lg sm:text-xl lg:text-2xl xl:text-3xl font-bold leading-tight text-white text-balance">
               {t.maquila.title}
             </h2>
-            <p className="mt-5 text-lg leading-relaxed text-white/70">
+            <p className="mt-2.5 text-xs sm:text-sm leading-relaxed text-white/70 break-words overflow-wrap-anywhere">
               {t.maquila.description1}
             </p>
-            <p className="mt-5 text-lg leading-relaxed text-white/70">
+            <p className="mt-2.5 text-xs sm:text-sm leading-relaxed text-white/70 break-words overflow-wrap-anywhere">
               {t.maquila.description2}
             </p>
 
-            <div className="mt-8 grid grid-cols-3 gap-3">
+            <div className="mt-3.5 flex gap-1.5 overflow-x-auto pb-2.5 snap-x max-w-full">
               {t.maquila.badges.map((badge) => (
                 <div
                   key={badge}
-                  className="rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-center backdrop-blur-sm transition-all hover:border-burgundy hover:shadow-[0_0_20px_rgba(107,17,36,0.3)]"
+                  className="rounded-lg border border-white/10 bg-white/5 px-2.5 py-1.5 text-center backdrop-blur-sm transition-all hover:border-burgundy hover:shadow-[0_0_20px_rgba(107,17,36,0.3)] shrink-0 snap-center min-w-[100px]"
                 >
-                  <span className="text-xs font-medium text-white whitespace-nowrap">{badge}</span>
+                  <span className="text-[9px] sm:text-xs font-medium text-white whitespace-nowrap">{badge}</span>
                 </div>
               ))}
             </div>
           </Reveal>
 
+          {/* Image column - stacks second on mobile */}
           <Reveal delay={150}>
-            <div className="relative overflow-hidden rounded-3xl border border-white/10">
+            <div className="relative overflow-hidden rounded-xl border border-white/10">
               <img
                 src="/images/molienda-1.jpg"
                 alt="Maquinaria de molienda de minerales en operación"
-                className="aspect-4/3 w-full object-cover"
+                className="aspect-[4/3] w-full object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-navy-deep/60 to-transparent" />
             </div>
