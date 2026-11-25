@@ -23,9 +23,9 @@ export function ContactModal() {
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="group fixed bottom-6 right-6 z-40 flex items-center gap-2.5 rounded-full bg-burgundy px-5 py-3.5 text-sm font-semibold text-white shadow-2xl shadow-burgundy/40 transition-all hover:bg-burgundy-light"
+        className="group fixed bottom-6 right-6 z-40 flex items-center gap-2.5 rounded-full bg-caterpillar px-5 py-3.5 text-sm font-semibold text-black shadow-2xl shadow-caterpillar/40 transition-all hover:bg-caterpillar-light"
       >
-        <span className="absolute inset-0 -z-10 animate-ping rounded-full bg-burgundy/50" />
+        <span className="absolute inset-0 -z-10 animate-ping rounded-full bg-caterpillar/50" />
         <MessageSquare className="size-5" />
         <span className="hidden sm:inline">{t.contact.solicitarCotizacion}</span>
       </button>
@@ -101,7 +101,7 @@ export function ContactModal() {
                 </div>
                 <button
                   type="submit"
-                  className="mt-2 rounded-xl bg-burgundy px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-burgundy-light"
+                  className="mt-2 rounded-xl bg-caterpillar px-6 py-3 text-sm font-semibold text-black transition-colors hover:bg-caterpillar-light"
                 >
                   {t.contact.enviar}
                 </button>

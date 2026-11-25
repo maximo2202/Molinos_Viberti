@@ -13,21 +13,21 @@ export function Maquila() {
       {/* Background effects - fixed positioning to avoid layout impact */}
       <div className="fixed inset-0 -z-10 overflow-hidden pointer-events-none" aria-hidden="true" style={{ transform: 'translateZ(0)' }}>
         <div className="absolute -right-32 top-1/3 size-80 rounded-full bg-cyan-tech/15 blur-3xl" />
-        <div className="absolute -left-24 bottom-0 size-72 rounded-full bg-burgundy/20 blur-3xl" />
+        <div className="absolute -left-24 bottom-0 size-72 rounded-full bg-caterpillar/20 blur-3xl" />
         <motion.div
-          className="absolute size-96 rounded-full bg-burgundy/20 blur-[120px]"
+          className="absolute size-96 rounded-full bg-caterpillar/20 blur-[120px]"
           style={{ top: '15%', left: '10%' }}
           animate={{ x: [0, 60, -40, 0], y: [0, -50, 40, 0] }}
           transition={{ duration: 18, repeat: Infinity, repeatType: 'reverse', ease: 'easeInOut' }}
         />
         <motion.div
-          className="absolute size-80 rounded-full bg-burgundy/20 blur-[120px]"
+          className="absolute size-80 rounded-full bg-caterpillar/20 blur-[120px]"
           style={{ top: '55%', left: '65%' }}
           animate={{ x: [0, -50, 30, 0], y: [0, 60, -40, 0] }}
           transition={{ duration: 24, repeat: Infinity, repeatType: 'reverse', ease: 'easeInOut', delay: 2 }}
         />
         <motion.div
-          className="absolute size-[320px] rounded-full bg-burgundy/20 blur-[120px]"
+          className="absolute size-[320px] rounded-full bg-caterpillar/20 blur-[120px]"
           style={{ bottom: '15%', right: '15%' }}
           animate={{ x: [0, 40, -30, 0], y: [0, -30, 50, 0] }}
           transition={{ duration: 20, repeat: Infinity, repeatType: 'reverse', ease: 'easeInOut', delay: 4 }}
@@ -57,7 +57,7 @@ export function Maquila() {
               {t.maquila.badges.map((badge) => (
                 <div
                   key={badge}
-                  className="rounded-lg border border-white/10 bg-white/5 px-2.5 py-1.5 text-center backdrop-blur-sm transition-all hover:border-burgundy hover:shadow-[0_0_20px_rgba(107,17,36,0.3)] shrink-0 snap-center min-w-[100px]"
+                  className="rounded-lg border border-white/10 bg-white/5 px-2.5 py-1.5 text-center backdrop-blur-sm transition-all hover:border-caterpillar hover:shadow-[0_0_20px_rgba(248,196,0,0.3)] shrink-0 snap-center min-w-[100px]"
                 >
                   <span className="text-[9px] sm:text-xs font-medium text-white whitespace-nowrap">{badge}</span>
                 </div>

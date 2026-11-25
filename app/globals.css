@@ -26,8 +26,8 @@
 
   --color-navy: var(--navy);
   --color-navy-deep: var(--navy-deep);
-  --color-burgundy: var(--burgundy);
-  --color-burgundy-light: var(--burgundy-light);
+  --color-caterpillar: var(--caterpillar);
+  --color-caterpillar-light: var(--caterpillar-light);
   --color-cream: var(--cream);
   --color-cyan-tech: var(--cyan-tech);
   --color-cyan-glow: var(--cyan-glow);
@@ -46,8 +46,8 @@
 :root {
   color-scheme: light;
 
-  --burgundy: #6b1124;
-  --burgundy-light: #8a1730;
+  --caterpillar: #f8c400;
+  --caterpillar-light: #ffd95a;
   --navy: #0f172a;
   --navy-deep: #0a192f;
   --cream: #f1f5f9;
@@ -60,18 +60,18 @@
   --card-foreground: #0f172a;
   --popover: #ffffff;
   --popover-foreground: #0f172a;
-  --primary: #6b1124;
-  --primary-foreground: #ffffff;
+  --primary: #f8c400;
+  --primary-foreground: #000000;
   --secondary: #f3f4f6;
   --secondary-foreground: #0f172a;
   --muted: #f4f5f7;
   --muted-foreground: #64748b;
   --accent: #f7f4ef;
-  --accent-foreground: #6b1124;
+  --accent-foreground: #f8c400;
   --destructive: oklch(0.577 0.245 27.325);
   --border: #e5e7eb;
   --input: #e5e7eb;
-  --ring: #6b1124;
+  --ring: #f8c400;
   --radius: 0.75rem;
 }
 
@@ -86,13 +86,13 @@
 
 @keyframes pulse-ring {
   0% {
-    box-shadow: 0 0 0 0 color-mix(in srgb, var(--burgundy) 55%, transparent);
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--caterpillar) 55%, transparent);
   }
   70% {
-    box-shadow: 0 0 0 16px color-mix(in srgb, var(--burgundy) 0%, transparent);
+    box-shadow: 0 0 0 16px color-mix(in srgb, var(--caterpillar) 0%, transparent);
   }
   100% {
-    box-shadow: 0 0 0 0 color-mix(in srgb, var(--burgundy) 0%, transparent);
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--caterpillar) 0%, transparent);
   }
 }
 

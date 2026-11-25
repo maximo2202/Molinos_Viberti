@@ -27,11 +27,11 @@ export function Hero() {
         id="inicio"
         className="relative flex min-h-screen items-center overflow-hidden bg-navy-deep"
       >
-        <img
-          src="/images/mina-hero2.jpeg"
-          alt="Mina a cielo abierto de Molinos Viberti"
-          className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 h-[120%] w-[120%] object-cover opacity-40"
-        />
+          <img
+            src="/images/imagen-satelital3.png"
+            alt="Mina a cielo abierto de Molinos Viberti"
+            className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 h-full w-full object-contain object-right opacity-40"
+          />
         <div className="absolute inset-0 bg-gradient-to-r from-navy-deep via-navy-deep/90 to-navy-deep/40" />
         <div className="absolute inset-0 bg-gradient-to-t from-navy-deep via-transparent to-navy-deep/60" />
 
@@ -81,7 +81,7 @@ export function Hero() {
               >
                 <a
                   href="#productos"
-                  className="group inline-flex items-center justify-center gap-2 rounded-xl bg-burgundy px-7 py-3.5 text-sm font-semibold text-white shadow-xl shadow-burgundy/30 transition-all hover:bg-burgundy-light"
+                  className="group inline-flex items-center justify-center gap-2 rounded-xl bg-caterpillar px-7 py-3.5 text-sm font-semibold text-black shadow-xl shadow-caterpillar/30 transition-all hover:bg-caterpillar-light"
                 >
                   {t.hero.verMinerales}
                   <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
@@ -118,7 +118,7 @@ export function Hero() {
         className="px-4 relative"
       >
         <img
-          src="/images/mina-hero2.jpeg"
+          src="/images/imagen-satelital3.png"
           alt=""
           aria-hidden="true"
           style={{
@@ -160,16 +160,13 @@ export function Hero() {
           className="relative z-10"
         >
           <Image
-            src="/images/logo-molino.png"
+            src="/images/marca-01.jpg"
             alt="Molinos Viberti"
-            width={36}
-            height={36}
-            className="rounded-lg"
+            width={248}
+            height={48}
+            className="h-12 w-auto"
           />
         </motion.span>
-        <span className="font-serif font-bold text-white text-2xl tracking-tight relative z-10">
-          {t.hero.title}
-        </span>
       </motion.div>
     </>
   )

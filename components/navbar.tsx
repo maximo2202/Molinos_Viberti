@@ -31,7 +31,7 @@ function LanguageSelector() {
       <button
         type="button"
         onClick={() => setOpen(!open)}
-        className="flex items-center gap-2 rounded-lg bg-burgundy px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-burgundy-light"
+        className="flex items-center gap-2 rounded-lg bg-caterpillar px-5 py-2.5 text-sm font-semibold text-black transition-colors hover:bg-caterpillar-light"
         aria-label={t.nav.verCatalogo}
         aria-expanded={open}
         aria-haspopup="listbox"
@@ -58,13 +58,13 @@ function LanguageSelector() {
                 }}
                 className={`w-full flex items-center gap-3 px-3 py-2 text-sm font-medium transition-colors ${
                   language === lang.code
-                    ? 'text-burgundy bg-white/5'
-                    : 'text-white/80 hover:bg-white/5 hover:text-burgundy'
+                    ? 'text-caterpillar bg-white/5'
+                    : 'text-white/80 hover:bg-white/5 hover:text-caterpillar'
                 }`}
               >
                 <span>{lang.flag}</span>
                 <span>{lang.label}</span>
-                {language === lang.code && <ChevronDown className="size-4 ml-auto text-burgundy" />}
+                {language === lang.code && <ChevronDown className="size-4 ml-auto text-caterpillar" />}
               </button>
             </li>
           ))}
@@ -89,18 +89,15 @@ export function Navbar() {
       )}
     >
       <nav className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 md:px-8">
-        <a href="#inicio" className="flex items-center gap-2.5 text-white">
+        <a href="#inicio" className="flex items-center text-white">
           <Image
-            src="/images/logo-molino.png"
+            src="/images/marca-01.jpg"
             alt="Molinos Viberti"
-            width={36}
-            height={36}
-            className="rounded-lg"
+            width={207}
+            height={40}
+            className="h-10 w-auto"
             priority
           />
-          <span className="font-serif text-lg font-bold leading-none">
-            Molinos Viberti
-          </span>
         </a>
 
         <div className="hidden items-center gap-8 md:flex">

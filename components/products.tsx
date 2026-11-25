@@ -92,7 +92,7 @@ export function Products() {
                       isOpen && 'translate-y-0 opacity-100',
                     )}
                   >
-                    <span className="inline-flex rounded-full bg-burgundy/95 px-3 py-1 text-xs font-semibold text-white">
+                    <span className="inline-flex rounded-full bg-caterpillar/95 px-3 py-1 text-xs font-semibold text-black">
                       {product.tag}
                     </span>
                     <h3 className="mt-3 font-serif text-xl font-bold text-foreground">
@@ -126,7 +126,7 @@ export function Products() {
                         {product.subtypes.map((sub) => (
                           <span
                             key={sub}
-                            className="px-3 py-1 rounded-lg text-xs font-semibold bg-burgundy/10 text-burgundy border border-burgundy/20"
+                            className="px-3 py-1 rounded-lg text-xs font-semibold bg-caterpillar/10 text-navy-deep border border-caterpillar/20"
                           >
                             {sub}
                           </span>

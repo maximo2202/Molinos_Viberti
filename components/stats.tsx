@@ -55,7 +55,7 @@ export function Stats() {
         </span>
         <p className="font-serif text-4xl font-bold text-white md:text-5xl">
           {count.toLocaleString('es-AR')}
-          <span className="text-burgundy-light">{stat.suffix}</span>
+          <span className="text-caterpillar-light">{stat.suffix}</span>
         </p>
         <p className="mt-2 text-sm text-white/60">{stat.label}</p>
       </div>
@@ -83,7 +83,7 @@ export function Stats() {
 
   return (
     <section id="calidad" className="relative overflow-hidden bg-navy py-24 md:py-28">
-      <div className="absolute -left-24 top-1/2 size-72 -translate-y-1/2 rounded-full bg-burgundy/20 blur-3xl" />
+      <div className="absolute -left-24 top-1/2 size-72 -translate-y-1/2 rounded-full bg-caterpillar/20 blur-3xl" />
       <div className="relative mx-auto max-w-7xl px-5 md:px-8">
         <div className="mx-auto max-w-2xl text-center">
           <span className="text-sm font-semibold tracking-widest text-cyan-glow uppercase">
