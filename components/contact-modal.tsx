@@ -23,6 +23,7 @@ export function ContactModal() {
       <button
         type="button"
         onClick={() => setOpen(true)}
+        hidden
         className="group fixed bottom-6 right-6 z-40 flex items-center gap-2.5 rounded-full bg-caterpillar px-5 py-3.5 text-sm font-semibold text-black shadow-2xl shadow-caterpillar/40 transition-all hover:bg-caterpillar-light"
       >
         <span className="absolute inset-0 -z-10 animate-ping rounded-full bg-caterpillar/50" />

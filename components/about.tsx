@@ -65,8 +65,8 @@ export function About() {
                 </div>
 
                 {hoveredIndex === i && (
-                  <div className="absolute bottom-full mb-3 left-0 right-0 px-4 py-3 bg-card/95 border border-border rounded-2xl shadow-xl backdrop-blur-md pointer-events-none z-50 animate-fade-in">
-                    <p className="font-serif font-bold text-foreground text-xs md:text-sm leading-relaxed text-center">{card.tooltip}</p>
+                  <div className="absolute bottom-full mb-3 left-0 right-0 px-4 py-3 bg-caterpillar border border-caterpillar rounded-2xl shadow-xl pointer-events-none z-50 animate-fade-in">
+                    <p className="font-serif font-bold text-black text-xs md:text-sm leading-relaxed text-center">{card.tooltip}</p>
                   </div>
                 )}
               </div>

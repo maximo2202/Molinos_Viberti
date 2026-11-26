@@ -16,7 +16,7 @@ export function Hero() {
   const titleY = useTransform(scrollY, [0, 550], [0, -1])
   const titleOpacity = useTransform(scrollY, [0, 550], [1, 1])
   const barOpacity = useTransform(scrollY, [150, 550], [0, 1])
-  const barBg = useTransform(scrollY, [150, 550], ['transparent', 'rgba(10, 15, 30, 0.5)'])
+  const barBg = useTransform(scrollY, [150, 550], ['transparent', 'rgba(10, 10, 10, 0.5)'])
   const barBorder = useTransform(scrollY, [150, 550], ['rgba(255,255,255,0)', 'rgba(255,255,255,0.1)'])
   const iconScale = useTransform(scrollY, [150, 550], [0, 1])
   const iconOpacity = useTransform(scrollY, [150, 550], [0, 1])
@@ -28,12 +28,12 @@ export function Hero() {
         className="relative flex min-h-screen items-center overflow-hidden bg-navy-deep"
       >
           <img
-            src="/images/imagen-satelital3.png"
+            src="/images/imagen-satelital4.png"
             alt="Mina a cielo abierto de Molinos Viberti"
             className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 h-full w-full object-contain object-right opacity-40"
           />
-        <div className="absolute inset-0 bg-gradient-to-r from-navy-deep via-navy-deep/90 to-navy-deep/40" />
-        <div className="absolute inset-0 bg-gradient-to-t from-navy-deep via-transparent to-navy-deep/60" />
+        <div className="absolute inset-0 bg-gradient-to-r from-navy-deep/70 via-navy-deep/40 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-navy-deep/60 via-transparent to-navy-deep/30" />
 
         <div className="relative mx-auto w-full max-w-7xl px-4 pt-28 pb-16 sm:px-6 lg:px-8">
           <div className="max-w-2xl w-full">
@@ -136,14 +136,14 @@ export function Hero() {
           style={{
             position: 'absolute',
             inset: 0,
-            background: 'linear-gradient(to right, rgb(10 15 30 / 0.5), rgb(10 15 30 / 0.3), rgb(10 15 30 / 0.1))',
+            background: 'linear-gradient(to right, rgb(10 10 10 / 0.5), rgb(10 10 10 / 0.3), rgb(10 10 10 / 0.1))',
           }}
         />
         <div
           style={{
             position: 'absolute',
             inset: 0,
-            background: 'linear-gradient(to top, rgb(10 15 30 / 0.4), transparent, rgb(10 15 30 / 0.2))',
+            background: 'linear-gradient(to top, rgb(10 10 10 / 0.4), transparent, rgb(10 10 10 / 0.2))',
           }}
         />
         <motion.div

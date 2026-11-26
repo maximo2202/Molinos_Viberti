@@ -54,7 +54,7 @@ export function Products() {
           <h2 className="mt-3 font-serif text-3xl font-bold leading-tight text-foreground text-balance md:text-4xl lg:text-5xl">
             {t.products.subtitle}
           </h2>
-          <p className="mt-5 text-lg leading-relaxed text-muted-foreground">
+          <p className="mt-5 text-lg leading-relaxed text-caterpillar">
             {t.products.portfolio}
           </p>
         </Reveal>
@@ -126,7 +126,7 @@ export function Products() {
                         {product.subtypes.map((sub) => (
                           <span
                             key={sub}
-                            className="px-3 py-1 rounded-lg text-xs font-semibold bg-caterpillar/10 text-navy-deep border border-caterpillar/20"
+                            className="px-3 py-1 rounded-lg text-xs font-semibold bg-caterpillar/25 text-caterpillar border border-caterpillar/50"
                           >
                             {sub}
                           </span>
@@ -141,7 +141,7 @@ export function Products() {
                       </span>
                       <button
                         type="button"
-                        className="px-4 py-2 rounded-lg text-xs font-bold bg-slate-950 text-white hover:bg-slate-800 transition shadow-md"
+                        className="px-4 py-2 rounded-lg text-xs font-bold bg-foreground text-background hover:bg-foreground/90 transition shadow-md"
                       >
                         Descargar PDF
                       </button>

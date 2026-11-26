@@ -57,9 +57,9 @@ export function Maquila() {
               {t.maquila.badges.map((badge) => (
                 <div
                   key={badge}
-                  className="rounded-lg border border-white/10 bg-white/5 px-2.5 py-1.5 text-center backdrop-blur-sm transition-all hover:border-caterpillar hover:shadow-[0_0_20px_rgba(248,196,0,0.3)] shrink-0 snap-center min-w-[100px]"
+                  className="rounded-lg border border-caterpillar/50 bg-caterpillar/25 px-2.5 py-1.5 text-center backdrop-blur-sm transition-all hover:border-caterpillar hover:shadow-[0_0_20px_rgba(248,196,0,0.3)] shrink-0 snap-center min-w-[100px]"
                 >
-                  <span className="text-[9px] sm:text-xs font-medium text-white whitespace-nowrap">{badge}</span>
+                  <span className="text-[9px] sm:text-xs font-medium text-caterpillar whitespace-nowrap">{badge}</span>
                 </div>
               ))}
             </div>
