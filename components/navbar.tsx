@@ -18,7 +18,7 @@ const links = [
 const languages = [
   { code: 'es' as const, label: 'Español', flag: '🇪🇸' },
   { code: 'en' as const, label: 'English', flag: '🇺🇸' },
-  { code: 'zh' as const, label: '中文', flag: '🇨🇳' },
+  { code: 'zh' as const, label: '简体中文', flag: '🇨🇳' },
   { code: 'pt' as const, label: 'Português', flag: '🇧🇷' },
 ]
 

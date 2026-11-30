@@ -37,6 +37,34 @@ interface Translations {
       experienciaTooltip: string
     }
   }
+  aboutNew?: {
+    badge: string
+    tabs: string[]
+    historia: {
+      p1: string
+      p2: string
+      p3: string
+      missionTitle: string
+      missionText: string
+      visionTitle: string
+      visionText: string
+    }
+    valores: {
+      intro: string
+      items: { title: string; desc: string }[]
+    }
+    objetivos: {
+      p1: string
+      p2: string
+      p3: string
+      callout: string
+    }
+    nav: {
+      prev: string
+      next: string
+    }
+    placeholder: string
+  }
   products: {
     title: string
     subtitle: string
@@ -187,12 +215,51 @@ const translations: Record<Language, Translations> = {
         ambientalTooltip: 'Minería responsable y regenerativa.',
         familiar: 'Empresa Familiar',
         familiarTooltip: 'Atención dedicada y compromiso real.',
-        experiencia: 'Experiencia',
-        experienciaTooltip: '60 años perfeccionando nuestros procesos.',
-      },
+      experiencia: 'Experiencia',
+      experienciaTooltip: '60 años perfeccionando nuestros procesos.',
     },
-    products: {
-      title: 'Nuestros Minerales',
+  },
+  aboutNew: {
+    badge: 'Sobre nosotros',
+    tabs: ['Historia', 'Valores', 'Objetivos y estrategias'],
+    historia: {
+      p1: 'Fundada en 1956 como VIBERTI MINERALES en Rosario, provincia de Santa Fe, gracias a la visión de nuestro abuelo David y nuestro padre Juan Carlos.',
+      p2: 'Durante los años subsiguientes, nuestra molienda adquirió yacimientos propios de talco que actualmente cuentan con una importante reserva.',
+      p3: 'En 1966, la empresa se trasladó a la provincia de Mendoza con una infraestructura de gran envergadura y adoptó su nombre actual: MOLINOS VIBERTI MINERALES. Hoy es liderada por Gabriela y Natalia Viberti con el firme compromiso de mantener el legado y los valores familiares, asegurando la más alta calidad en el procesamiento y molienda de minerales industriales.',
+      missionTitle: 'Misión',
+      missionText: 'Molinos Viberti Minerales es una empresa dedicada a la molienda y comercialización de minerales no metalíferos, con una fuerte presencia en la prestación de servicios especiales de molienda para terceros. Nuestros productos y servicios cuentan hoy con alcance tanto nacional como internacional.',
+      visionTitle: 'Visión',
+      visionText: 'Aspiramos a consolidarnos como una empresa referente, con una destacada actuación en los mercados nacionales e internacionales a los que accedemos a través de la excelencia de nuestros productos y servicios.',
+    },
+    valores: {
+      intro: 'Valores consolidados de nuestra empresa, adoptados y respetados por cada integrante de nuestra organización:',
+      items: [
+        { title: 'Claridad y responsabilidad', desc: 'La clara definición, conocimiento y respeto de las responsabilidades y competencias de cada área.' },
+        { title: 'Orden, higiene y seguridad', desc: 'El orden, la limpieza, la higiene y la seguridad como motores primordiales de nuestro crecimiento.' },
+        { title: 'Ética e integridad', desc: 'La estricta separación entre los bienes e intereses de la empresa y los de sus integrantes, evitando comprometer el patrimonio o el nombre de Molinos Viberti Minerales con actuaciones personales.' },
+        { title: 'Respeto y armonía laboral', desc: 'El respeto hacia nuestros compañeros, hacia la autoridad de los superiores y hacia las directivas emitidas, como base para llevar adelante las tareas diarias en armonía y en un buen ambiente de trabajo.' },
+        { title: 'Participación activa', desc: 'La apertura a escuchar a cada integrante de la empresa, desde su posición, a la hora de proponer mejoras y sugerencias en las tareas que le competen.' },
+        { title: 'Compromiso con nuestra imagen', desc: 'La conciencia de que todos formamos parte de esta empresa y la representamos tanto dentro como fuera del establecimiento, cuidando la percepción que los clientes tienen de nosotros.' },
+        { title: 'Capacitación y desarrollo', desc: 'El crecimiento de nuestro personal, capacitando a cada integrante en las tareas que desempeña como impulso de mejora continua.' },
+        { title: 'Enfoque en procesos', desc: 'La gestión basada en procesos claros que permitan identificar, controlar y mejorar de forma continua el desempeño operativo.' },
+        { title: 'Calidad y trazabilidad', desc: 'La seguridad de que los productos elaborados son tratados y procesados documentando su trazabilidad, bajo los procedimientos más adecuados para satisfacer los requisitos de nuestros clientes.' },
+        { title: 'Compromiso ambiental', desc: 'El respeto por el medio ambiente y la comunidad, cumpliendo con la normativa de impacto ambiental y recuperando los ecosistemas de nuestros yacimientos.' },
+      ],
+    },
+    objetivos: {
+      p1: 'Gestionar todos nuestros procesos y tareas —así como el vínculo con nuestros socios y clientes— bajo una impecable ética profesional, maximizando la eficiencia, la seriedad y, por sobre todo, la satisfacción de quienes confían en nosotros.',
+      p2: 'Además, contamos con una fuerte presencia en el servicio de molienda a terceros, procesando minerales según las especificaciones de cada cliente con la misma infraestructura, experiencia y control de calidad que aplicamos a nuestra producción propia.',
+      p3: 'Desde nuestros inicios, nuestra estrategia se ha basado en la libre y leal competencia, buscando socios estratégicos y generando redes de trabajo para conquistar nuevos mercados en todo el mundo.',
+      callout: 'Comprometidos con la comunidad, el cuidado del medio ambiente y la eficiencia en cada proceso industrial, Molinos Viberti Minerales cumple estrictamente con los requerimientos de la Ley N.º 24.585 de Impacto Ambiental.',
+    },
+    nav: {
+      prev: 'Anterior',
+      next: 'Siguiente',
+    },
+    placeholder: 'Espacio para imágenes (pendiente)',
+  },
+  products: {
+    title: 'Nuestros Minerales',
       subtitle: 'Catálogo de productos industriales',
       portfolio: 'Portafolio de Minerales',
       calidad: 'Calidad Garantizada',
@@ -385,12 +452,51 @@ grafito: {
         ambientalTooltip: 'Responsible and regenerative mining.',
         familiar: 'Family Business',
         familiarTooltip: 'Dedicated attention and real commitment.',
-        experiencia: 'Experience',
-        experienciaTooltip: '60 years perfecting our processes.',
-      },
+      experiencia: 'Experience',
+      experienciaTooltip: '60 years perfecting our processes.',
     },
-    products: {
-      title: 'Our Minerals',
+  },
+  aboutNew: {
+    badge: 'About us',
+    tabs: ['History', 'Values', 'Objectives and strategies'],
+    historia: {
+      p1: 'Founded in 1956 as VIBERTI MINERALES in Rosario, Santa Fe province, thanks to the vision of our grandfather David and our father Juan Carlos.',
+      p2: 'During the following years, our mill acquired its own talc deposits that currently hold an important reserve.',
+      p3: 'In 1966, the company moved to Mendoza province with large-scale infrastructure and adopted its current name: MOLINOS VIBERTI MINERALES. Today it is led by Gabriela and Natalia Viberti with a firm commitment to keeping the family legacy and values alive, ensuring the highest quality in industrial mineral processing and milling.',
+      missionTitle: 'Mission',
+      missionText: 'Molinos Viberti Minerales is a company dedicated to milling and marketing non-metallic minerals, with a strong presence in providing special milling services for third parties. Our products and services currently reach both national and international markets.',
+      visionTitle: 'Vision',
+      visionText: 'We aspire to consolidate ourselves as a leading company, with outstanding performance in the national and international markets we access through the excellence of our products and services.',
+    },
+    valores: {
+      intro: 'Consolidated values of our company, adopted and respected by every member of our organization:',
+      items: [
+        { title: 'Clarity and responsibility', desc: 'The clear definition, knowledge and respect of the responsibilities and competencies of each area.' },
+        { title: 'Order, hygiene and safety', desc: 'Order, cleanliness, hygiene and safety as the primary drivers of our growth.' },
+        { title: 'Ethics and integrity', desc: 'The strict separation between the assets and interests of the company and those of its members, avoiding compromising the patrimony or the name of Molinos Viberti Minerales with personal actions.' },
+        { title: 'Respect and workplace harmony', desc: 'Respect towards our colleagues, towards the authority of superiors and towards the directives issued, as the basis for carrying out daily tasks in harmony and in a good work environment.' },
+        { title: 'Active participation', desc: 'The openness to listen to every member of the company, from their position, when proposing improvements and suggestions in the tasks that concern them.' },
+        { title: 'Commitment to our image', desc: 'The awareness that we are all part of this company and represent it both inside and outside the establishment, caring for the perception that clients have of us.' },
+        { title: 'Training and development', desc: 'The growth of our staff, training each member in the tasks they perform as a driver of continuous improvement.' },
+        { title: 'Process focus', desc: 'Management based on clear processes that allow identifying, controlling and continuously improving operational performance.' },
+        { title: 'Quality and traceability', desc: 'The assurance that the products made are treated and processed documenting their traceability, under the most appropriate procedures to satisfy our clients requirements.' },
+        { title: 'Environmental commitment', desc: 'Respect for the environment and the community, complying with environmental impact regulations and recovering the ecosystems of our deposits.' },
+      ],
+    },
+    objetivos: {
+      p1: 'Manage all our processes and tasks — as well as our relationships with partners and clients — under impeccable professional ethics, maximizing efficiency, seriousness and, above all, the satisfaction of those who trust us.',
+      p2: 'In addition, we have a strong presence in third-party milling services, processing minerals according to each client specifications with the same infrastructure, experience and quality control we apply to our own production.',
+      p3: 'Since our beginnings, our strategy has been based on free and fair competition, seeking strategic partners and building work networks to conquer new markets worldwide.',
+      callout: 'Committed to the community, environmental care and efficiency in every industrial process, Molinos Viberti Minerales strictly complies with the requirements of Law No. 24.585 on Environmental Impact.',
+    },
+    nav: {
+      prev: 'Previous',
+      next: 'Next',
+    },
+    placeholder: 'Space for images (pending)',
+  },
+  products: {
+    title: 'Our Minerals',
       subtitle: 'Industrial product catalog',
       portfolio: 'Mineral Portfolio',
       calidad: 'Guaranteed Quality',
@@ -583,12 +689,51 @@ grafito: {
         ambientalTooltip: '负责任且可再生的采矿。',
         familiar: '家族企业',
         familiarTooltip: '专注服务与真诚承诺。',
-        experiencia: '经验',
-        experienciaTooltip: '60年精益求精。',
-      },
+      experiencia: '经验',
+      experienciaTooltip: '60年精益求精。',
     },
-    products: {
-      title: '我们的矿产',
+  },
+  aboutNew: {
+    badge: '关于我们',
+    tabs: ['历史', '价值观', '目标与战略'],
+    historia: {
+      p1: '1956年，公司以VIBERTI MINERALES的名称在圣菲省罗萨里奥市成立，这得益于我们祖父David和父亲Juan Carlos的远见。',
+      p2: '在随后的几年里，我们的磨粉厂收购了自有滑石矿床，目前拥有可观的储量。',
+      p3: '1966年，公司迁至门多萨省，拥有大规模的基础设施，并采用现名：MOLINOS VIBERTI MINERALES。如今由Gabriela和Natalia Viberti领导，坚定致力于传承家族遗产与价值观，确保工业矿物加工与磨粉的最高质量。',
+      missionTitle: '使命',
+      missionText: 'Molinos Viberti Minerales是一家致力于非金属矿物磨粉与销售的公司，同时在为第三方提供特殊磨粉服务方面拥有强大实力。我们的产品与服务目前覆盖国内与国际市场。',
+      visionTitle: '愿景',
+      visionText: '我们期望巩固自身作为领先企业，通过产品与服务的卓越表现，在国内外市场取得杰出成就。',
+    },
+    valores: {
+      intro: '我们公司凝结的价值观，被组织中的每一位成员所采纳与尊重：',
+      items: [
+        { title: '清晰与责任', desc: '清晰界定、了解并尊重每个领域的责任与能力。' },
+        { title: '秩序、卫生与安全', desc: '秩序、清洁、卫生与安全是我们成长的首要动力。' },
+        { title: '道德与诚信', desc: '严格区分公司资产与利益和个人资产与利益，避免因个人行为而损害Molinos Viberti Minerales的财产或声誉。' },
+        { title: '尊重与和谐劳动', desc: '尊重同事、上级权威及所下达的指令，作为在和谐与良好工作环境中开展日常任务的基础。' },
+        { title: '积极参与', desc: '对每位员工在各自岗位上提出的改进建议持开放态度。' },
+        { title: '对形象的承诺', desc: '意识到我们都是公司的一部分，并在内外代表公司，维护客户对我们的认知。' },
+        { title: '培训与发展', desc: '通过持续培训每一位员工，促进个人成长与持续改进。' },
+        { title: '流程导向', desc: '基于清晰的流程进行管理，持续识别、控制与改进运营绩效。' },
+        { title: '质量与可追溯性', desc: '确保产品在加工过程中记录其可追溯性，采用最合适的程序以满足客户要求。' },
+        { title: '环境承诺', desc: '尊重环境与社区，遵守环境影响法规，恢复矿床生态系统。' },
+      ],
+    },
+    objetivos: {
+      p1: '在无可挑剔的职业道德下管理我们所有的流程与任务——以及与合作伙伴和客户的联系——最大化效率、严谨性，以及最重要的是，让信任我们的人感到满意。',
+      p2: '此外，我们在第三方磨粉服务方面拥有强大实力，根据每位客户的规格要求加工矿物，采用与我们自有生产相同的基础设施、经验与质量控制。',
+      p3: '自创立之初，我们的战略一直基于自由与公平的竞争，寻求战略合作伙伴，建立工作网络，征服全球新市场。',
+      callout: '致力于社区、环境关怀与每一道工业流程的效率，Molinos Viberti Minerales严格遵守第24.585号环境影响法的要求。',
+    },
+    nav: {
+      prev: '上一页',
+      next: '下一页',
+    },
+    placeholder: '图片区域（待定）',
+  },
+  products: {
+    title: '我们的矿产',
       subtitle: '工业产品目录',
       portfolio: '矿产组合',
       calidad: '品质保证',
@@ -781,12 +926,51 @@ grafito: {
         ambientalTooltip: 'Mineração responsável e regenerativa.',
         familiar: 'Empresa Familiar',
         familiarTooltip: 'Atenção dedicada e compromisso real.',
-        experiencia: 'Experiência',
-        experienciaTooltip: '60 anos aperfeiçoando nossos processos.',
-      },
+      experiencia: 'Experiência',
+      experienciaTooltip: '60 anos aperfeiçoando nossos processos.',
     },
-    products: {
-      title: 'Nossos Minerais',
+  },
+  aboutNew: {
+    badge: 'Sobre nós',
+    tabs: ['História', 'Valores', 'Objetivos e estratégias'],
+    historia: {
+      p1: 'Fundada em 1956 como VIBERTI MINERALES em Rosário, província de Santa Fe, graças à visão de nosso avô David e de nosso pai Juan Carlos.',
+      p2: 'Durante os anos seguintes, nossa moagem adquiriu jazidas próprias de talco que atualmente contam com uma importante reserva.',
+      p3: 'Em 1966, a empresa se transferiu para a província de Mendoza com uma infraestrutura de grande envergadura e adotou seu nome atual: MOLINOS VIBERTI MINERALES. Hoje é liderada por Gabriela e Natalia Viberti com o firme compromisso de manter o legado e os valores familiares, assegurando a mais alta qualidade no processamento e moagem de minerais industriais.',
+      missionTitle: 'Missão',
+      missionText: 'Molinos Viberti Minerales é uma empresa dedicada à moagem e comercialização de minerais não metálicos, com forte presença na prestação de serviços especiais de moagem para terceiros. Nossos produtos e serviços contam hoje com alcance tanto nacional quanto internacional.',
+      visionTitle: 'Visão',
+      visionText: 'Aspiramos a consolidar-nos como uma empresa referência, com destacada atuação nos mercados nacionais e internacionais aos quais acessamos através da excelência de nossos produtos e serviços.',
+    },
+    valores: {
+      intro: 'Valores consolidados de nossa empresa, adotados e respeitados por cada integrante de nossa organização:',
+      items: [
+        { title: 'Clareza e responsabilidade', desc: 'A clara definição, conhecimento e respeito das responsabilidades e competências de cada área.' },
+        { title: 'Ordem, higiene e segurança', desc: 'A ordem, a limpeza, a higiene e a segurança como motores primordiais de nosso crescimento.' },
+        { title: 'Ética e integridade', desc: 'A estrita separação entre os bens e interesses da empresa e os de seus integrantes, evitando comprometer o patrimônio ou o nome da Molinos Viberti Minerales com atuações pessoais.' },
+        { title: 'Respeito e harmonia laboral', desc: 'O respeito para com nossos colegas, para com a autoridade dos superiores e para com as diretrizes emitidas, como base para levar adiante as tarefas diárias em harmonia e em um bom ambiente de trabalho.' },
+        { title: 'Participação ativa', desc: 'A abertura para ouvir cada integrante da empresa, a partir de sua posição, na hora de propor melhorias e sugestões nas tarefas que lhe competem.' },
+        { title: 'Compromisso com nossa imagem', desc: 'A consciência de que todos fazemos parte desta empresa e a representamos tanto dentro quanto fora do estabelecimento, cuidando da percepção que os clientes têm de nós.' },
+        { title: 'Capacitação e desenvolvimento', desc: 'O crescimento de nosso pessoal, capacitando cada integrante nas tarefas que desempenha como impulso de melhoria contínua.' },
+        { title: 'Foco em processos', desc: 'A gestão baseada em processos claros que permitam identificar, controlar e melhorar de forma contínua o desempenho operacional.' },
+        { title: 'Qualidade e rastreabilidade', desc: 'A segurança de que os produtos elaborados são tratados e processados documentando sua rastreabilidade, sob os procedimentos mais adequados para satisfazer os requisitos de nossos clientes.' },
+        { title: 'Compromisso ambiental', desc: 'O respeito pelo meio ambiente e pela comunidade, cumprindo com a normativa de impacto ambiental e recuperando os ecossistemas de nossas jazidas.' },
+      ],
+    },
+    objetivos: {
+      p1: 'Gerenciar todos os nossos processos e tarefas — assim como o vínculo com nossos sócios e clientes — sob uma impecável ética profissional, maximizando a eficiência, a seriedade e, sobretudo, a satisfação de quem confia em nós.',
+      p2: 'Além disso, contamos com forte presença no serviço de moagem para terceiros, processando minerais segundo as especificações de cada cliente com a mesma infraestrutura, experiência e controle de qualidade que aplicamos à nossa produção própria.',
+      p3: 'Desde nossos inícios, nossa estratégia tem se baseado na livre e leal concorrência, buscando sócios estratégicos e gerando redes de trabalho para conquistar novos mercados em todo o mundo.',
+      callout: 'Comprometidos com a comunidade, o cuidado do meio ambiente e a eficiência em cada processo industrial, a Molinos Viberti Minerales cumpre estritamente com os requisitos da Lei N.º 24.585 de Impacto Ambiental.',
+    },
+    nav: {
+      prev: 'Anterior',
+      next: 'Próximo',
+    },
+    placeholder: 'Espaço para imagens (pendente)',
+  },
+  products: {
+    title: 'Nossos Minerais',
       subtitle: 'Catálogo de produtos industriais',
       portfolio: 'Portfólio de Minerais',
       calidad: 'Qualidade Garantida',
