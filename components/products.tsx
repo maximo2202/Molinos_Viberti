@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import { Reveal } from '@/components/reveal'
-import { useLanguage } from '@/components/language'
+import { useLanguage, translations } from '@/components/language'
 import { cn } from '@/lib/utils'
 
 type Product = {
@@ -18,15 +18,19 @@ export function Products() {
   const { t } = useLanguage()
 
   const mineralsData = [
-    'baritina',
     'talco',
+    'diatomita',
     'bentonita',
-    'mv5',
-    'carbonato-calcio',
-    'sulfato-calcio',
-    'grafito'
+    'caolin',
+    'tiza-masillera',
+    'baritina',
+    'celestina',
+    'laminillo-hierro',
+    'carbonatos',
+    'yeso',
+    'puzolana'
   ].map((id) => {
-    const m = t.products.minerals[id as keyof typeof t.products.minerals]
+    const m = t.products.minerals[id] ?? translations['es'].products.minerals[id]
     return {
       name: m.title,
       image: m.image,
@@ -63,8 +67,9 @@ export function Products() {
           {mineralsData.map((product, i) => {
             const isOpen = open === product.name
 
+            const isLast = i === mineralsData.length - 1
             return (
-              <Reveal key={product.name} delay={i * 90}>
+              <Reveal key={product.name} delay={i * 90} className={isLast ? 'md:col-span-2' : ''}>
                 <article
                   tabIndex={0}
                   onClick={() => toggleForTouch(product.name)}
@@ -73,7 +78,10 @@ export function Products() {
                       setOpen(null)
                     }
                   }}
-                  className="group relative cursor-pointer overflow-hidden rounded-3xl border border-border bg-card outline-none transition-all duration-300 focus-visible:border-cyan-tech/40 focus-visible:shadow-2xl focus-visible:shadow-cyan-tech/10 hover:border-cyan-tech/40 hover:shadow-2xl hover:shadow-cyan-tech/10"
+                  className={cn(
+                    'group relative cursor-pointer overflow-hidden rounded-3xl border border-border bg-card outline-none transition-all duration-300 focus-visible:border-cyan-tech/40 focus-visible:shadow-2xl focus-visible:shadow-cyan-tech/10 hover:border-cyan-tech/40 hover:shadow-2xl hover:shadow-cyan-tech/10',
+                    isLast && 'md:max-w-[calc(50%-12px)] md:mx-auto'
+                  )}
                 >
                   <div className="relative aspect-4/3">
                     <img

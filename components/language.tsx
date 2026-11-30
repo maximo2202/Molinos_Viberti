@@ -2,9 +2,17 @@
 
 import { createContext, useContext, useState, useEffect, ReactNode } from 'react'
 
-type Language = 'es' | 'en' | 'zh' | 'pt'
+export type Language = 'es' | 'en' | 'zh' | 'pt'
 
-interface Translations {
+export type Mineral = {
+  title: string
+  image: string
+  description: string
+  subtypes: string[]
+  properties: Record<string, string>
+}
+
+export interface Translations {
   nav: {
     inicio: string
     nosotros: string
@@ -87,57 +95,7 @@ interface Translations {
     soluciones: string
     solucionesDesc: string
     solucionesUses: string[]
-    minerals: {
-      baritina: {
-        title: string
-        image: string
-        description: string
-        subtypes: string[]
-        properties: Record<string, string>
-      }
-      talco: {
-        title: string
-        image: string
-        description: string
-        subtypes: string[]
-        properties: Record<string, string>
-      }
-      bentonita: {
-        title: string
-        image: string
-        description: string
-        subtypes: string[]
-        properties: Record<string, string>
-      }
-      mv5: {
-        title: string
-        image: string
-        description: string
-        subtypes: string[]
-        properties: Record<string, string>
-      }
-      'carbonato-calcio': {
-        title: string
-        image: string
-        description: string
-        subtypes: string[]
-        properties: Record<string, string>
-      }
-      'sulfato-calcio': {
-        title: string
-        image: string
-        description: string
-        subtypes: string[]
-        properties: Record<string, string>
-      }
-      grafito: {
-        title: string
-        image: string
-        description: string
-        subtypes: string[]
-        properties: Record<string, string>
-      }
-    }
+    minerals: Record<string, Mineral>
   }
   maquila: {
     title: string
@@ -185,7 +143,7 @@ interface Translations {
   }
 }
 
-const translations: Record<Language, Translations> = {
+export const translations: Record<Language, Translations> = {
   es: {
     nav: {
       inicio: 'Inicio',
@@ -284,96 +242,125 @@ const translations: Record<Language, Translations> = {
 baritina: {
             title: 'Baritina',
             image: 'https://museomine.unizar.es/wp-content/uploads/2022/04/Baritina_1.jpg',
-            description: 'Sulfato de bario natural (BaSO₄) con peso específico superior a 4.2. Inerte ante ácidos y álcalis, libre de contaminantes hidrosolubles. Es el estándar mundial para contrapeso en lodos de perforación.',
+            description: 'Sulfato de bario natural (BaSO₄) de alto peso específico, inerte ante ácidos y álcalis, libre de contaminantes hidrosolubles. Mineral adquirido a terceros, estándar mundial para contrapeso en lodos de perforación.',
             subtypes: ['Baritina API Grado Perforación', 'Baritina Grado Pintura', 'Baritina Medicinal'],
             properties: {
-              'Dureza Mohs': '3.0 - 3.5',
-              'Densidad Específica': '4.2 - 4.5 g/cm³',
-              'Blancura ISO': '88% - 93%',
-              'Solubilidad en Agua': 'Insoluble (< 0.001%)',
-              'Fineness / Malla': 'Malla 200 - 325 API',
-              'Uso Principal': 'Lodos de Perforación, Pinturas Marinas, Radiología'
+              'Fórmula': 'Ba SO4',
+              'Usos': 'USO PETROLERO',
+              'Dureza Mohs': 'info pendiente',
+              'Densidad Específica': 'info pendiente',
+              'Blancura ISO': 'info pendiente',
+              'Solubilidad en Agua': 'info pendiente',
+              'Fineness / Malla': 'info pendiente'
             }
           },
 talco: {
-            title: 'Talco',
-            image: 'https://museomine.unizar.es/wp-content/uploads/2022/01/Talco_2.jpg',
-            description: 'Silicato de magnesio hidratado (Mg₃Si₄O₁₀(OH)₂) blando de altísima pureza. Se distingue por su tacto suave, elevada inercia química, marcada hidrofobicidad y gran opacidad.',
-            subtypes: ['Talco Industrial Cerámica', 'Talco TV5', 'Talco TB', 'Talco CTJ2', 'Talco Industrial T-11', 'Talco C-5'],
+            title: 'Talcos de 1º, 2º e industriales',
+            image: '/images/mineral-talco.png',
+            description: 'Silicato de magnesio hidratado de alta pureza, disponible en grados de 1º, 2º e industriales según la blancura y granulometría requerida. Principal producto de la empresa, utilizado como carga en pinturas, cerámicas, plásticos, cauchos y cosmética.',
+            subtypes: ['Talco 1º', 'Talco 2º', 'Talco industrial'],
             properties: {
-              'Dureza Mohs': '1.0 (Muy blando)',
-              'Densidad Específica': '2.7 - 2.8 g/cm³',
-              'Absorción de Aceite': '35 - 45 g / 100g',
-              'Fineness / Malla': 'Malla 325 - 500',
-              'Pureza Química': 'SiO2: 60-63% | MgO: 30-32%',
-              'Uso Principal': 'Pinturas, Cerámica, Cargas Plásticas, Cosméticos'
+              'Fórmula': 'SiO3 Mg H2O',
+              'Usos': 'PINTURAS, CERÁMICA, CAUCHO, INSECTICIDAS FILTRANTES, PAPEL, ETC.',
+              'Dureza Mohs': 'info pendiente',
+              'Densidad Específica': 'info pendiente',
+              'Absorción de Aceite': 'info pendiente',
+              'Fineness / Malla': 'info pendiente',
+              'Pureza Química': 'info pendiente'
             }
           },
 bentonita: {
             title: 'Bentonita',
-            image: 'https://www.ecoagrominerales.com/wp-content/uploads/2023/07/Bentonita-518x610.jpeg',
-            description: 'Arcilla montmorillonítica rica en sodio y calcio con propiedades coloidales únicas. En contacto con agua incrementa su volumen hasta 15 veces, formando geles tixotrópicos.',
+            image: '/images/mineral-bentonita.png',
+            description: 'Arcilla montmorillonítica rica en sodio y calcio con propiedades coloidales únicas. En contacto con agua incrementa su volumen hasta 15 veces, formando geles tixotrópicos. Mineral adquirido a terceros.',
             subtypes: ['Bentonita Sódica', 'Bentonita Cálcica', 'Bentonita c/ Turba', 'Bentonita Activada'],
             properties: {
-              'Dureza Mohs': '1.5 - 2.0',
-              'Capacidad Hinchamiento': '> 24 ml / 2g',
-              'Viscosidad Marsh': '38 - 52 segundos',
-              'Índice Fluido': '> 1500 cp',
-              'Uso Principal': 'Lodos Perforación, Fundición, Geotextiles, Sellados'
+              'Fórmula': 'Si O3 H2O',
+              'Usos': 'ALIMENTOS BALANCEADOS, CLARIFICANTE, CERÁMICA',
+              'Dureza Mohs': 'info pendiente',
+              'Capacidad Hinchamiento': 'info pendiente',
+              'Viscosidad Marsh': 'info pendiente',
+              'Índice Fluido': 'info pendiente'
             }
           },
-mv5: {
-            title: 'MV-5',
-            image: 'https://www.fabreminerals.com/specimens/s_imagesAA2/Fluorite-RD9AA2fm.jpg',
-            description: 'Estructura micácea laminar (vermiculita expandida / frita) procesada para barreras térmicas y recubrimientos anticorrosivos mecánicos de alto rendimiento.',
-            subtypes: ['MV-5 Estándar', 'MV-5 Fino', 'Laminillo Grado Pintura'],
+diatomita: {
+            title: 'Diatomita',
+            image: '/placeholder.svg',
+            description: 'Roca silícea de origen biogénico, compuesta por frústulos de diatomeas, de alta porosidad y baja densidad. Mineral propio de la empresa.',
+            subtypes: ['Diatomita filtrante', 'Diatomita absorbente', 'Diatomita insecticida'],
             properties: {
-              'Dureza Mohs': '2.5',
-              'Resistencia Térmica': 'Hasta 600 °C',
-              'Conductividad Térmica': '0.05 - 0.07 W/m·K',
-              'Expansión': '15-20x volumen original',
-              'Uso Principal': 'Recubrimientos Epoxi & Anticorrosivos, Aislamiento Térmico'
+              'Fórmula': 'Si O2',
+              'Usos': 'INSECTICIDA ECOLÓGICO, FERTILIZANTE ABSORBENTE'
             }
           },
-'carbonato-calcio': {
-            title: 'Carbonato de Calcio',
-            image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSs9M4WPZ9D44RcmbwKOuitU7gCRF7WoGJ38N5wjW0ARbn9FQf47X-1ALQ&s=10',
-            description: 'Carbonato de calcio (CaCO₃) de origen sedimentario o metamórfico. Carga mineral universal por su blancura, baja abrasividad y estabilidad química. Disponible como calcita y aragonito.',
-            subtypes: ['Cristalino (Calcita)', 'Precipitado (PCC)', 'Molido Fino (GCC)', 'Nanométrico'],
+caolin: {
+            title: 'Caolines',
+            image: '/placeholder.svg',
+            description: 'Arcilla blanca de alta pureza, rica en caolinita, de excelente blancura y plasticidad. Mineral adquirido a terceros.',
+            subtypes: ['Caolín cerámico', 'Caolín para papel', 'Caolín para pintura', 'Caolín para plásticos'],
             properties: {
-              'Dureza Mohs': '3.0',
-              'Densidad Específica': '2.71 g/cm³',
-              'Blancura (ISO)': '90% - 98%',
-              'Contenido CaCO₃': '> 98.5%',
-              'Tamaño Partícula': '0.5 - 50 µm (D50)',
-              'Uso Principal': 'Papel, Plásticos, Pinturas, Construcción, Alimentos, Farmacéutica'
+              'Fórmula': 'Al2 Si2 O5 (OH)4',
+              'Usos': 'CERAMICO, PINTURA, PAPEL, CAUCHO, PLASTICOS, ETC.'
             }
           },
-'sulfato-calcio': {
-            title: 'Sulfato de Calcio',
-            image: 'https://masneuquen.com/wp-content/uploads/2019/11/Selenita.jpg',
-            description: 'Sulfato de calcio (CaSO₄) presente como yeso (dihidrato), bassanita (hemihidrato) o anhidrita. Material base para yesos de construcción, fraguado controlado del cemento y enmienda agrícola.',
-            subtypes: ['Yeso Natural (Dihidrato)', 'Yeso Cocido (Bassanita)', 'Anhidrita Natural', 'Yeso Sintético (FGD)'],
+'tiza-masillera': {
+            title: 'Tiza masillera',
+            image: '/placeholder.svg',
+            description: 'Carbonato de calcio/magnesio de alta blancura, utilizado como carga y relleno en la industria vidriera. Mineral propio de la empresa.',
+            subtypes: ['Tiza masillera estándar', 'Tiza masillera fina'],
             properties: {
-              'Dureza Mohs': '2.0 - 2.5',
-              'Densidad Específica': '2.3 - 2.9 g/cm³',
-              'Pureza (CaSO₄·2H₂O)': '> 85 - 95%',
-              'Tiempo Fraguado': '5 - 30 min (según aditivos)',
-              'Uso Principal': 'Construcción (yeso, drywall), Cemento, Agricultura, Alimentos'
+              'Fórmula': 'CO3 Ca / CO3 Mg',
+              'Usos': 'INDUSTRIA VIDRIERA'
             }
           },
-grafito: {
-            title: 'Grafito',
-            image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSWt25jDweH4GLXb_tsNVnfGbFxhgtEdLJIp7srkRZxp2bYre6jBKnKW2I&s=10',
-            description: 'Carbono cristalino hexagonal nativo, lubricante seco natural, excelente conductor térmico y eléctrico. Estructura en láminas que facilita exfoliación y funcionalización.',
-            subtypes: ['Grafito Escamoso Natural', 'Grafito Amorfo', 'Grafito Sintético', 'Grafito Expandible', 'Grafeno'],
+celestina: {
+            title: 'Celestina',
+            image: '/placeholder.svg',
+            description: 'Sulfato de estroncio (SrSO₄) de alto peso específico, utilizado como fuente de estroncio en la industria petrolera. Mineral adquirido a terceros.',
+            subtypes: ['Celestina grado petrolero', 'Celestina grado industrial'],
             properties: {
-              'Dureza Mohs': '1.0 - 2.0',
-              'Densidad Específica': '2.2 - 2.3 g/cm³',
-              'Conductividad Eléctrica': '~10⁴ S/m (|| planos)',
-              'Conductividad Térmica': '~150 W/m·K (|| planos)',
-              'Pureza Carbono': '85% - 99.9%',
-              'Uso Principal': 'Baterías (ánodos), Refractarios, Lubricantes, Fundición, Electrodos, Frenos'
+              'Fórmula': 'Ba SO4 y Sr SO4',
+              'Usos': 'USO PETROLERO'
+            }
+          },
+'laminillo-hierro': {
+            title: 'Laminillo de hierro',
+            image: '/placeholder.svg',
+            description: 'Óxido de hierro (Fe₂O₃) en láminas, utilizado como carga y pigmento en la industria petrolera. Mineral adquirido a terceros.',
+            subtypes: ['Laminillo de hierro grado petrolero', 'Laminillo de hierro grado industrial'],
+            properties: {
+              'Fórmula': 'Fe2 O3',
+              'Usos': 'USO PETROLERO'
+            }
+          },
+carbonatos: {
+            title: 'Carbonatos',
+            image: '/images/mineral-carbonato.png',
+            description: 'Carbonatos de calcio y magnesio (calcita, caliza, travertino, dolomita) de alta blancura para uso industrial. Minerales adquiridos a terceros.',
+            subtypes: ['Calcita', 'Caliza', 'Travertino', 'Dolomitas'],
+            properties: {
+              'Fórmula': 'CO3 Ca / CO3 Mg',
+              'Usos': 'PINTURA, FERRETERÍAS, ALIMENTO BALANCEADO PARA AVES DE CORRAL, ETC'
+            }
+          },
+yeso: {
+            title: 'Yeso',
+            image: '/placeholder.svg',
+            description: 'Sulfato de calcio dihidratado (CaSO₄·2H₂O) de múltiples aplicaciones agrícolas, constructivas y decorativas. Mineral adquirido a terceros.',
+            subtypes: ['Yeso agrícola', 'Yeso de construcción', 'Yeso para pintura'],
+            properties: {
+              'Fórmula': 'SO4 Ca H2O',
+              'Usos': 'USO AGRÍCOLA, CONSTRUCCIÓN, PINTURA, ETC'
+            }
+          },
+puzolana: {
+            title: 'Puzolana',
+            image: '/placeholder.svg',
+            description: 'Material silíceo-alumínico de origen volcánico, utilizado como abrasivo y adición puzolánica. Mineral adquirido a terceros.',
+            subtypes: ['Puzolana natural', 'Puzolana molida'],
+            properties: {
+              'Fórmula': 'SiO2, Al2O3, Fe O3',
+              'Usos': 'ABRASIVO'
             }
           }
       }
@@ -420,7 +407,7 @@ grafito: {
       ventas: 'Ventas',
       administracion: 'Administración',
       ubicacion: 'Ubicación',
-      mineralesList: ['Baritina', 'Talco', 'Bentonita', 'MV-5', 'Carbonato de Calcio', 'Sulfato de Calcio', 'Grafito'],
+      mineralesList: ['Talcos de 1º, 2º e industriales', 'Diatomita', 'Bentonita', 'Caolines', 'Tiza masillera', 'Baritina', 'Celestina', 'Laminillo de hierro', 'Carbonatos', 'Yeso', 'Puzolana'],
     },
   },
   en: {
